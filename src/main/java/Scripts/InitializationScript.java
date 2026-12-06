@@ -218,7 +218,7 @@ public class InitializationScript {
         return factions[choice - 1];
     }
 
-    public static Squad makeGoblins(){
+    public static Squad makeGoblins() {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         HashMap<String, SkirmishAttack> dogslicerModes = new HashMap<>();
         SkirmishAttack DogslicerAttack = new SkirmishAttack("Dogslicers", new DiceRoll(4, 4, 2), true, -1, 0, 25);
