@@ -33,6 +33,9 @@ build/
 
 ### VS Code ###
 .vscode/
+!.vscode/
+.vscode/*
+!.vscode/launch.json
 
 ### Mac OS ###
 .DS_Store
