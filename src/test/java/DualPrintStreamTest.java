@@ -1,10 +1,12 @@
 import Utils.DualPrintStream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,16 +23,18 @@ public class DualPrintStreamTest {
         add("Vici");
     }};
 
-    //TODO fix file path, add temp file to git ignore
     @Test
-    public void whenUsingDualPrintStream_thenOutputsGoToConsoleAndFile() throws IOException {
+    public void whenUsingDualPrintStream_thenOutputsGoToConsoleAndFile(@TempDir Path tempDir) throws IOException {
         PrintStream originalOut = System.out;
-        File outputFilePath = new File("src/test/java/TestFiles/dual-output.txt");
+        File outputFilePath = tempDir.resolve("dual-output.txt").toFile();
         DualPrintStream dualOut = new DualPrintStream(Files.newOutputStream(outputFilePath.toPath()), originalOut);
-        System.setOut(dualOut);
-        OUTPUT_LINES.forEach(line -> System.out.println(line));
-        assertTrue(outputFilePath.exists(), "The file exists");
-        assertLinesMatch(OUTPUT_LINES, Files.readAllLines(outputFilePath.toPath()));
-        System.setOut(originalOut);
+        try {
+            System.setOut(dualOut);
+            OUTPUT_LINES.forEach(line -> System.out.println(line));
+            assertTrue(outputFilePath.exists(), "The file exists");
+            assertLinesMatch(OUTPUT_LINES, Files.readAllLines(outputFilePath.toPath()));
+        } finally {
+            System.setOut(originalOut);
+        }
     }
 }
