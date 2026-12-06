@@ -1,6 +1,7 @@
 package Scripts;
 
 import Units.Squad;
+import Units.Factions;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -13,7 +14,8 @@ public class InitializationScriptTest {
     public void userMadeSquadAsksAgainUntilEachAnswerIsValid() {
         Scanner in = new Scanner(String.join("\n",
                 "Ranger 1", "Rangers",  // name, squad type
-                "0", "9", "8",          // faction: 0 and 9 are invalid; 8 is Wood Elves
+                "0", String.valueOf(Factions.values().length + 1),
+                String.valueOf(Factions.values().length), // invalid choices, then the last faction
                 "abc", "10",            // morale: not a number
                 " 2 ",                  // discipline: surrounding spaces are ignored
                 "", "6",                // casualties: empty line
