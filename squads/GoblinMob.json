@@ -1,0 +1,37 @@
+{
+  "squadName": "Goblin 1",
+  "squadType": "Goblin Mob",
+  "faction": "Goblin",
+  "morale": 8,
+  "discipline": 0,
+  "casualties": 14,
+  "skirmishDefense": 1,
+  "meleeDefense": 3,
+  "chargeDefense": 0,
+  "chargeAttack": 1,
+  "chargeMinRange": 0,
+  "chargeMaxRange": 30,
+  "traits": ["Loose Formation"],
+  "skirmishWeapons": [
+    {
+      "name": "Dogslicers",
+      "modes": [
+        { "name": "Dogslicers", "numberOfDice": 4, "dieSize": 4, "modifier": 4, "minRange": 0, "maxRange": 25 }
+      ]
+    },
+    {
+      "name": "Slings",
+      "modes": [
+        { "name": "Slings", "numberOfDice": 4, "dieSize": 4, "modifier": 2, "minRange": 0, "maxRange": 50, "uses": 15 }
+      ]
+    }
+  ],
+  "meleeWeapons": [
+    {
+      "name": "Dogslicers",
+      "modes": [
+        { "name": "Dogslicers", "numberOfDice": 5, "dieSize": 6, "modifier": 5, "minRange": 0, "maxRange": 5 }
+      ]
+    }
+  ]
+}

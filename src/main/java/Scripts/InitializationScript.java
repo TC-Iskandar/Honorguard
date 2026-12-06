@@ -21,7 +21,7 @@ public class InitializationScript {
         System.out.println("Please enter a squad type: ");
         String squadType = in.nextLine();
         System.out.println("");
-        Factions faction = readFaction(in);
+        Factions faction = readChoice(in, "Choose a faction:", Factions.values());
         int morale = readInt(in, "Please enter a morale value: ");
         int discipline = readInt(in, "Please enter a discipline value: ");
         int casualties = readInt(in, "Please enter a casualty value: ");
@@ -205,64 +205,14 @@ public class InitializationScript {
     }
 
     /**
-     * Lists the factions and asks until one is picked by its number.
+     * Lists the choices and asks until one is picked by its number.
      */
-    private static Factions readFaction(Scanner in) {
-        Factions[] factions = Factions.values();
-        String question = "Choose a faction:";
-        for (int i = 0; i < factions.length; i++) {
-            question += "\n " + (i + 1) + ". " + factions[i];
+    private static <T> T readChoice(Scanner in, String question, T[] choices) {
+        for (int i = 0; i < choices.length; i++) {
+            question += "\n " + (i + 1) + ". " + choices[i];
         }
-        int choice = readInt(in, question, number -> number >= 1 && number <= factions.length,
-                "Please choose a number from 1 to " + factions.length + ".");
-        return factions[choice - 1];
-    }
-
-    public static Squad makeGoblins() {
-        HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
-        HashMap<String, SkirmishAttack> dogslicerModes = new HashMap<>();
-        SkirmishAttack DogslicerAttack = new SkirmishAttack("Dogslicers", new DiceRoll(4, 4, 2), true, -1, 0, 25);
-        dogslicerModes.put("Dogslicers", DogslicerAttack);
-        skirmishWeapons.put("Dogslicers", new SkirmishWeapon("Dogslicers", dogslicerModes));
-        HashMap<String, SkirmishAttack> slingsModes = new HashMap<>();
-        SkirmishAttack slingsAttack = new SkirmishAttack("Slings", new DiceRoll(4, 4, 2),  false, 15, 0, 50);
-        slingsModes.put("Slings", slingsAttack);
-        skirmishWeapons.put("Slings", new SkirmishWeapon("Slings", slingsModes));
-        DiceRoll charge = new DiceRoll(20, 1, 1);
-        HashMap<String, MeleeWeapon> meleeWeapons = new HashMap<>();
-        HashMap<String, MeleeAttack> dogslicerMeleeModes = new HashMap<>();
-        dogslicerMeleeModes.put("Dogslicers", new MeleeAttack("Dogslicers", new DiceRoll(6, 5, 5), 0, 5));
-        meleeWeapons.put("Dogslicers", new MeleeWeapon("Dogslicers", dogslicerMeleeModes));
-        HashMap<String, Trait> goblinMobTraits = new HashMap<>();
-        goblinMobTraits.put("Loose Formation", traits.getTrait("Loose Formation"));
-        return new Squad("Goblin 1", "Goblin Mob", Factions.GOBLIN, 8, 0, 14, 1, 3, 0, skirmishWeapons, charge, 0, 30, meleeWeapons, goblinMobTraits);
-    }
-
-    static Squad makeGarrison() {
-        HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
-        HashMap<String, SkirmishAttack> spearModes = new HashMap<>();
-        SkirmishAttack spearThrow = new SkirmishAttack("Throw!!",  new DiceRoll(6, 6, 3), false, 1, 0, 30);
-        SkirmishAttack spearNormal = new SkirmishAttack("Spears", new DiceRoll(6, 4, 2), true, -1, 0, 25);
-        spearModes.put("Spears", spearNormal);
-        spearModes.put("Throw!!", spearThrow);
-        skirmishWeapons.put("Spears", new SkirmishWeapon("Spears", spearModes));
-        HashMap<String, SkirmishAttack> sidearmsModes = new HashMap<>();
-        SkirmishAttack sidearmsNormal = new SkirmishAttack("Sidearms", new DiceRoll(4, 4, 2), true, -1, 0, 25);
-        sidearmsModes.put("Sidearms", sidearmsNormal);
-        skirmishWeapons.put("Sidearms", new SkirmishWeapon("Sidearms", sidearmsModes));
-        DiceRoll charge = new DiceRoll(20, 1, 3);
-        HashMap<String, MeleeWeapon> meleeWeapons = new HashMap<>();
-        HashMap<String, MeleeAttack> spearMeleeModes = new HashMap<>();
-        spearMeleeModes.put("Spears", new MeleeAttack("Spears", new DiceRoll(8, 4, 2), 0, 10));
-        meleeWeapons.put("Spears", new MeleeWeapon("Spears", spearMeleeModes));
-        HashMap<String, MeleeAttack> sidearmMeleeModes = new HashMap<>();
-        sidearmMeleeModes.put("Sidearms", new MeleeAttack("Sidearms", new DiceRoll(4, 4, 2), 0, 5));
-        meleeWeapons.put("Sidearms", new MeleeWeapon("Sidearms", sidearmMeleeModes));
-        HashMap<String, Trait> garrisonSpearmenTraits = new HashMap<>();
-        garrisonSpearmenTraits.put("Combined Arms (Infantry +2)", traits.getTrait("Combined Arms (Infantry +2)"));
-        garrisonSpearmenTraits.put("Raise Spears (+2)", traits.getTrait("Raise Spears (+2)"));
-        garrisonSpearmenTraits.put("Shields Up (+2)", traits.getTrait("Shields Up (+2)"));
-        garrisonSpearmenTraits.put("Shield Wall", traits.getTrait("Shield Wall"));
-        return new Squad("Garrison 1", "Lorrainean Garrison Spearmen", Factions.VAL_DELAURE, 12, 3, 8, 5, 5, 3, skirmishWeapons, charge, 0, 25, meleeWeapons, garrisonSpearmenTraits);
+        int choice = readInt(in, question, number -> number >= 1 && number <= choices.length,
+                "Please choose a number from 1 to " + choices.length + ".");
+        return choices[choice - 1];
     }
 }

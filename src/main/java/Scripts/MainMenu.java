@@ -80,7 +80,15 @@ public class MainMenu {
      */
     static Squad importSquad(Scanner in) {
         System.out.println("\n Please enter the path to the JSON file: ");
-        String path = in.nextLine().trim();
+        return loadSquad(in.nextLine().trim());
+    }
+
+    /**
+     * Imports the squad in a JSON file.
+     * @param path Path of the JSON file
+     * @return The imported Squad, or null if it could not be imported. What went wrong is printed.
+     */
+    static Squad loadSquad(String path) {
         try {
             return SquadJson.load(Path.of(path));
         } catch (NoSuchFileException e) {
@@ -127,28 +135,32 @@ public class MainMenu {
         return dualOut;
     }
 
-    private static void createGarrison(){
+    static void createGarrison(){
         Scanner in = new Scanner(System.in);
 
         Squad garrison;
         if (readYesNo(in, "\n Would you like to create a Lorrainean Garrison Spearman Units Squad? (Y/N)")) {
-            garrison = InitializationScript.makeGarrison();
-            System.out.println("Creating Garrison!");
-            System.out.println(garrison.getCurrentStatus());
+            garrison = loadSquad("squads/LorraineanGarrisonSpearmen.json");
+            if (garrison != null) {
+                System.out.println("Creating Garrison!");
+                System.out.println(garrison.getCurrentStatus());
+            }
         }else{
             System.out.println("User chose not to create a garrison. Returning to Menu.");
         }
 
     }
 
-    private static void createGoblins(){
+    static void createGoblins(){
         Scanner in = new Scanner(System.in);
 
         Squad goblins;
         if (readYesNo(in, "\n Would you like to create a Goblin Mob Squad? (Y/N)")) {
-            goblins = InitializationScript.makeGoblins();
-            System.out.println("Creating Goblin Units.Squad!");
-            System.out.println(goblins.getCurrentStatus());
+            goblins = loadSquad("squads/GoblinMob.json");
+            if (goblins != null) {
+                System.out.println("Creating Goblin Units.Squad!");
+                System.out.println(goblins.getCurrentStatus());
+            }
         }else{
             System.out.println("User chose not to create goblins. Returning to Menu.");
         }

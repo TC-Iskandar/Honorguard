@@ -140,6 +140,30 @@ public class SquadJsonTest {
     }
 
     @Test
+    public void importsTheGoblinMobFile() throws IOException {
+        Squad squad = SquadJson.load(Path.of("squads", "GoblinMob.json"));
+
+        List<String> lines = statusLines(squad);
+        for (String expected : List.of(
+                "Status Report for Goblin 1",
+                "Squad Type: Goblin Mob",
+                "Faction: Goblin",
+                "Casualty: 14/14",
+                "Morale: 8/8",
+                "Discipline: 0/0",
+                "Skirmish Defence: 1",          // 1 + discipline 0
+                "Melee Defence: 11",            // 3 + morale 8 + discipline 0
+                "Charge Defence: 18",           // 10 + 0 + morale 8 + discipline 0
+                "Name: Loose Formation",
+                "Dogslicers: 4d4 + 4 [0-25 ft]",
+                "Slings: 4d4 + 2 [0-50 ft] 15/15",
+                "Dogslicers: 5d6 + 5 [0-5 ft]",
+                "Charge Attack: 14 times 1d20 + 1 + 8 [0-30ft]")) {
+            assertTrue(lines.contains(expected), "missing \"" + expected + "\" in:\n" + squad.getCurrentStatus());
+        }
+    }
+
+    @Test
     public void rejectsAMisspelledFieldAndSaysWhichLine() {
         String message = importError(rangersWith("\"morale\"", "\"moral\""));
 

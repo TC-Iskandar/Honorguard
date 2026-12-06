@@ -4,8 +4,10 @@ import Units.Squad;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -47,6 +49,32 @@ public class MainMenuTest {
         String printed = printedBy(() -> assertNull(MainMenu.importSquad(new Scanner(missing + "\n"))));
 
         assertTrue(printed.contains("No file found at " + missing), printed);
+    }
+
+    @Test
+    public void createGoblinsShowsTheGoblinMobFromItsJsonFile() {
+        String printed = printedWithInput("Y\n", MainMenu::createGoblins);
+
+        assertTrue(printed.contains("Status Report for Goblin 1"), printed);
+        assertTrue(printed.contains("Dogslicers: 4d4 + 4 [0-25 ft]"), printed); // the JSON's value; the old Java had 4d4 + 2
+    }
+
+    @Test
+    public void createGarrisonShowsTheGarrisonFromItsJsonFile() {
+        String printed = printedWithInput("Y\n", MainMenu::createGarrison);
+
+        assertTrue(printed.contains("Status Report for Garrison 1"), printed);
+    }
+
+    /** Runs the action with typed as what the user enters, and returns what it printed. */
+    private static String printedWithInput(String typed, Runnable action) {
+        InputStream originalIn = System.in;
+        System.setIn(new ByteArrayInputStream(typed.getBytes()));
+        try {
+            return printedBy(action);
+        } finally {
+            System.setIn(originalIn);
+        }
     }
 
     private static String printedBy(Runnable action) {
