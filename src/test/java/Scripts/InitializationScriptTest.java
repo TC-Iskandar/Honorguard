@@ -12,8 +12,8 @@ public class InitializationScriptTest {
     @Test
     public void userMadeSquadAsksAgainUntilEachAnswerIsValid() {
         Scanner in = new Scanner(String.join("\n",
-                "Rangers",              // name
-                "0", "9", "8",          // faction: only 1 to 8 are listed, 8 is Wood Elves
+                "Ranger 1", "Rangers",  // name, squad type
+                "0", "9", "8",          // faction: 0 and 9 are invalid; 8 is Wood Elves
                 "abc", "10",            // morale: not a number
                 " 2 ",                  // discipline: surrounding spaces are ignored
                 "", "6",                // casualties: empty line
