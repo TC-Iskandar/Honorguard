@@ -23,8 +23,10 @@ public class Squad {
     private HashMap<String, MeleeWeapon> meleeWeapons;
     private HashMap<String, Trait> traits;
     private Factions faction;
+    private final Saves skirmishAgainstPlayers;
+    private final Saves meleeAgainstPlayers;
 
-    public Squad(String squadName, String squadType, Factions faction, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, HashMap<String, SkirmishWeapon> skirmishAttacks, DiceRoll charge, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits) {
+    public Squad(String squadName, String squadType, Factions faction, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, HashMap<String, SkirmishWeapon> skirmishAttacks, DiceRoll charge, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits, Saves skirmishAgainstPlayers, Saves meleeAgainstPlayers) {
         if (squadName == null || squadName.isBlank()) {
             throw new IllegalArgumentException("Squad name must not be blank.");
         }
@@ -52,6 +54,8 @@ public class Squad {
         this.meleeWeapons = meleeWeapons;
         this.traits = traits;
         this.faction= faction;
+        this.skirmishAgainstPlayers = skirmishAgainstPlayers;
+        this.meleeAgainstPlayers = meleeAgainstPlayers;
     }
 
     public String getSquadName() { return squadName; }
@@ -73,6 +77,13 @@ public class Squad {
     public HashMap<String, Trait> getTraits() { return traits; }
 
     public DiceRoll getChargeAttack() { return chargeAttack; }
+
+    public Saves getSkirmishAgainstPlayers() { return skirmishAgainstPlayers; }
+
+    public Saves getMeleeAgainstPlayers() { return meleeAgainstPlayers; }
+
+    /** The DC a player's save must beat against this squad's attacks. */
+    public int getPlayerSaveDC() { return 10 + currentDiscipline; }
 
     private void validateChargeRange(int minRange, int maxRange) {
         if (minRange < 0 || maxRange < minRange) {
@@ -263,7 +274,9 @@ public class Squad {
             meleeAttackLine += attackLine.indent(2);
         }
         String chargeAttackLine = "Charge Attack: "+ currentCasualties+ " times "+ chargeAttack.toString()+" + "+(currentMorale+currentDiscipline)+" [" + chargeMinRange + "-" + chargeMaxRange + "ft]\n";
-        attackString = attackString + skirmishAttackLine.indent(2)+ meleeAttackLine.indent(2) + chargeAttackLine.indent(2);
+        String againstPlayersLines = "Skirmish Against Players: " + skirmishAgainstPlayers + " Save DC " + getPlayerSaveDC() + "\n"
+                + "Melee Against Players: " + meleeAgainstPlayers + " Save DC " + getPlayerSaveDC() + "\n";
+        attackString = attackString + skirmishAttackLine.indent(2)+ meleeAttackLine.indent(2) + chargeAttackLine.indent(2) + againstPlayersLines.indent(2);
         return nameLine+typeLine+factionLine+casualtyLine+moraleLine+disciplineLine+defenseString+traitString+attackString;
     }
 

@@ -30,6 +30,8 @@ public class SquadJsonTest {
               "chargeAttack": 1,
               "chargeMinRange": 0,
               "chargeMaxRange": 25,
+              "skirmishAgainstPlayers": "Fortitude",
+              "meleeAgainstPlayers": "Will",
               "traits": ["Loose Formation"],
               "skirmishWeapons": [
                 {
@@ -94,7 +96,9 @@ public class SquadJsonTest {
                 "Throw: 2d4 + 0 [0-25 ft] 2/2",
                 "Name: Sword",
                 "Slash: 1d6 + 2 [0-5 ft]",
-                "Charge Attack: 6 times 1d20 + 1 + 12 [0-25ft]")) {
+                "Charge Attack: 6 times 1d20 + 1 + 12 [0-25ft]",
+                "Skirmish Against Players: Fortitude Save DC 12", // 10 + discipline 2
+                "Melee Against Players: Will Save DC 12")) {
             assertTrue(lines.contains(expected), "missing \"" + expected + "\" in:\n" + squad.getCurrentStatus());
         }
     }
@@ -137,6 +141,32 @@ public class SquadJsonTest {
         assertTrue(lines.contains("Sidearms: 4d4 + 2 [0-5 ft]"), squad.getCurrentStatus());
         assertTrue(lines.contains("Charge Attack: 8 times 1d20 + 3 + 15 [0-25ft]"), squad.getCurrentStatus());
         assertTrue(lines.contains("Name: Shield Wall"), squad.getCurrentStatus());
+    }
+
+    @Test
+    public void importsTheGoblinMobFile() throws IOException {
+        Squad squad = SquadJson.load(Path.of("squads", "GoblinMob.json"));
+
+        List<String> lines = statusLines(squad);
+        for (String expected : List.of(
+                "Status Report for Goblin 1",
+                "Squad Type: Goblin Mob",
+                "Faction: Goblin",
+                "Casualty: 14/14",
+                "Morale: 8/8",
+                "Discipline: 0/0",
+                "Skirmish Defence: 1",          // 1 + discipline 0
+                "Melee Defence: 11",            // 3 + morale 8 + discipline 0
+                "Charge Defence: 18",           // 10 + 0 + morale 8 + discipline 0
+                "Name: Loose Formation",
+                "Dogslicers: 4d4 + 4 [0-25 ft]",
+                "Slings: 4d4 + 2 [0-50 ft] 15/15",
+                "Dogslicers: 5d6 + 5 [0-5 ft]",
+                "Charge Attack: 14 times 1d20 + 1 + 8 [0-30ft]",
+                "Skirmish Against Players: Reflex Save DC 10",
+                "Melee Against Players: Reflex Save DC 10")) {
+            assertTrue(lines.contains(expected), "missing \"" + expected + "\" in:\n" + squad.getCurrentStatus());
+        }
     }
 
     @Test
@@ -232,6 +262,14 @@ public class SquadJsonTest {
 
         assertTrue(message.contains("Atlantis"), message);
         assertTrue(message.contains("Val DeLaure"), message);
+    }
+
+    @Test
+    public void rejectsAnUnknownSaveAndListsTheSaves() {
+        String message = importError(rangersWith("\"Fortitude\"", "\"Reflx\""));
+
+        assertTrue(message.contains("Reflx"), message);
+        assertTrue(message.contains("Reflex"), message);
     }
 
     @Test
