@@ -35,8 +35,6 @@ public class SquadJson {
         public Integer chargeAttack;
         public Integer chargeMinRange;
         public Integer chargeMaxRange;
-        public String skirmishAgainstPlayers;
-        public String meleeAgainstPlayers;
         public List<String> traits;
         public List<WeaponData> skirmishWeapons;
         public List<WeaponData> meleeWeapons;
@@ -86,8 +84,6 @@ public class SquadJson {
         squad.chargeAttack = source.getChargeAttack().getBaseModifier();
         squad.chargeMinRange = source.getChargeMinRange();
         squad.chargeMaxRange = source.getChargeMaxRange();
-        squad.skirmishAgainstPlayers = source.getSkirmishAgainstPlayers().toString();
-        squad.meleeAgainstPlayers = source.getMeleeAgainstPlayers().toString();
         squad.traits = source.getTraits().keySet().stream().sorted().toList();
         squad.skirmishWeapons = new ArrayList<>();
         source.getSkirmishWeapons().values().stream().sorted(Comparator.comparing(SkirmishWeapon::getName))
@@ -155,13 +151,11 @@ public class SquadJson {
         DiceRoll charge = new DiceRoll(20, 1, require(squad.chargeAttack, "chargeAttack", where));
         int chargeMinRange = require(squad.chargeMinRange, "chargeMinRange", where);
         int chargeMaxRange = require(squad.chargeMaxRange, "chargeMaxRange", where);
-        Saves skirmishAgainstPlayers = Saves.fromDisplayName(require(squad.skirmishAgainstPlayers, "skirmishAgainstPlayers", where));
-        Saves meleeAgainstPlayers = Saves.fromDisplayName(require(squad.meleeAgainstPlayers, "meleeAgainstPlayers", where));
         HashMap<String, Trait> traits = toTraits(require(squad.traits, "traits", where));
         HashMap<String, SkirmishWeapon> skirmishWeapons = toSkirmishWeapons(require(squad.skirmishWeapons, "skirmishWeapons", where));
         HashMap<String, MeleeWeapon> meleeWeapons = toMeleeWeapons(require(squad.meleeWeapons, "meleeWeapons", where));
         return new Squad(name, squadType, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefense,
-                skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, traits, skirmishAgainstPlayers, meleeAgainstPlayers);
+                skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, traits);
     }
 
     /**

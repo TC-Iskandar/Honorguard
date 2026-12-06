@@ -30,8 +30,6 @@ public class SquadJsonTest {
               "chargeAttack": 1,
               "chargeMinRange": 0,
               "chargeMaxRange": 25,
-              "skirmishAgainstPlayers": "Fortitude",
-              "meleeAgainstPlayers": "Will",
               "traits": ["Loose Formation"],
               "skirmishWeapons": [
                 {
@@ -96,9 +94,7 @@ public class SquadJsonTest {
                 "Throw: 2d4 + 0 [0-25 ft] 2/2",
                 "Name: Sword",
                 "Slash: 1d6 + 2 [0-5 ft]",
-                "Charge Attack: 6 times 1d20 + 1 + 12 [0-25ft]",
-                "Skirmish Against Players: Fortitude Save DC 12", // 10 + discipline 2
-                "Melee Against Players: Will Save DC 12")) {
+                "Charge Attack: 6 times 1d20 + 1 + 12 [0-25ft]")) {
             assertTrue(lines.contains(expected), "missing \"" + expected + "\" in:\n" + squad.getCurrentStatus());
         }
     }
@@ -162,9 +158,7 @@ public class SquadJsonTest {
                 "Dogslicers: 4d4 + 4 [0-25 ft]",
                 "Slings: 4d4 + 2 [0-50 ft] 15/15",
                 "Dogslicers: 5d6 + 5 [0-5 ft]",
-                "Charge Attack: 14 times 1d20 + 1 + 8 [0-30ft]",
-                "Skirmish Against Players: Reflex Save DC 10",
-                "Melee Against Players: Reflex Save DC 10")) {
+                "Charge Attack: 14 times 1d20 + 1 + 8 [0-30ft]")) {
             assertTrue(lines.contains(expected), "missing \"" + expected + "\" in:\n" + squad.getCurrentStatus());
         }
     }
@@ -262,14 +256,6 @@ public class SquadJsonTest {
 
         assertTrue(message.contains("Atlantis"), message);
         assertTrue(message.contains("Val DeLaure"), message);
-    }
-
-    @Test
-    public void rejectsAnUnknownSaveAndListsTheSaves() {
-        String message = importError(rangersWith("\"Fortitude\"", "\"Reflx\""));
-
-        assertTrue(message.contains("Reflx"), message);
-        assertTrue(message.contains("Reflex"), message);
     }
 
     @Test

@@ -140,7 +140,6 @@ public class MainMenu {
 
         Squad garrison;
         if (readYesNo(in, "\n Would you like to create a Lorrainean Garrison Spearman Units Squad? (Y/N)")) {
-            // shortcut: the file's Against Players saves are placeholders (Reflex) until we have the garrison's sheet.
             garrison = loadSquad("squads/LorraineanGarrisonSpearmen.json");
             if (garrison != null) {
                 System.out.println("Creating Garrison!");

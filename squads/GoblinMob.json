@@ -11,8 +11,6 @@
   "chargeAttack": 1,
   "chargeMinRange": 0,
   "chargeMaxRange": 30,
-  "skirmishAgainstPlayers": "Reflex",
-  "meleeAgainstPlayers": "Reflex",
   "traits": ["Loose Formation"],
   "skirmishWeapons": [
     {

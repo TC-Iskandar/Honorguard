@@ -21,7 +21,7 @@ public class InitializationScript {
         System.out.println("Please enter a squad type: ");
         String squadType = in.nextLine();
         System.out.println("");
-        Factions faction = readChoice(in, "Choose a faction:", Factions.values());
+        Factions faction = readFaction(in);
         int morale = readInt(in, "Please enter a morale value: ");
         int discipline = readInt(in, "Please enter a discipline value: ");
         int casualties = readInt(in, "Please enter a casualty value: ");
@@ -39,9 +39,7 @@ public class InitializationScript {
         HashMap<String, SkirmishWeapon> skirmishWeapons = getCustomSkirmishWeapons(in);
         System.out.println("Adding Melee Attacks: ");
         HashMap<String, MeleeWeapon> meleeWeapons = getCustomMeleeWeapons(in);
-        Saves skirmishAgainstPlayers = readChoice(in, "Which save do players make against this squad's skirmish attacks?", Saves.values());
-        Saves meleeAgainstPlayers = readChoice(in, "Which save do players make against this squad's melee attacks?", Saves.values());
-        return new Squad(name, squadType, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits, skirmishAgainstPlayers, meleeAgainstPlayers);
+        return new Squad(name, squadType, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits);
     }
 
     /**
@@ -207,14 +205,16 @@ public class InitializationScript {
     }
 
     /**
-     * Lists the choices and asks until one is picked by its number.
+     * Lists the factions and asks until one is picked by its number.
      */
-    private static <T> T readChoice(Scanner in, String question, T[] choices) {
-        for (int i = 0; i < choices.length; i++) {
-            question += "\n " + (i + 1) + ". " + choices[i];
+    private static Factions readFaction(Scanner in) {
+        Factions[] factions = Factions.values();
+        String question = "Choose a faction:";
+        for (int i = 0; i < factions.length; i++) {
+            question += "\n " + (i + 1) + ". " + factions[i];
         }
-        int choice = readInt(in, question, number -> number >= 1 && number <= choices.length,
-                "Please choose a number from 1 to " + choices.length + ".");
-        return choices[choice - 1];
+        int choice = readInt(in, question, number -> number >= 1 && number <= factions.length,
+                "Please choose a number from 1 to " + factions.length + ".");
+        return factions[choice - 1];
     }
 }

@@ -39,9 +39,7 @@ public class InitializationScriptTest {
                 "Slash",
                 "7", "6",               // die size: 7 is not a valid die
                 "-1", "1",              // number of dice: must be at least 1
-                "2", "0", "5",         // modifier, min/max range
-                "4", "1",               // skirmish save against players: only 1 to 3 are listed, 1 is Fortitude
-                "3"                     // melee save against players: 3 is Will
+                "2", "0", "5"          // modifier, min/max range
         ) + "\n");
 
         Squad squad = assertDoesNotThrow(() -> InitializationScript.userMadeSquad(in));
@@ -60,8 +58,6 @@ public class InitializationScriptTest {
         assertTrue(lines.contains("Aimed: 1d8 + 4 [0-30 ft]"), status);
         assertTrue(lines.contains("Slash: 1d6 + 2 [0-5 ft]"), status);
         assertTrue(lines.contains("Charge Attack: 6 times 1d20 + 1 + 12 [0-20ft]"), status);
-        assertTrue(lines.contains("Skirmish Against Players: Fortitude Save DC 12"), status);
-        assertTrue(lines.contains("Melee Against Players: Will Save DC 12"), status);
         assertFalse(in.hasNextLine(), "every scripted answer should have been used");
     }
 }
