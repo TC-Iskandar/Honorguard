@@ -1,5 +1,5 @@
-import FactionView from './FactionView.tsx'
-import MainPage from './MainPage.tsx'
+import FactionView from './components/FactionView.tsx'
+import MainPage from './components/MainPage.tsx'
 import './App.css'
 
 function App() {
