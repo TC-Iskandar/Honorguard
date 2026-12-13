@@ -25,7 +25,7 @@ public class Traits {
         allTraits.put("Combined Arms (Infantry +2)",
                 new Trait("Combined Arms (Infantry +2)", "This unit gains +2 to all defense DCs when defending against an enemy that has been attacked by an allied Archer or Cavalry Unit."));
         allTraits.put("Combined Arms (Infantry +1)",
-                new Trait("Combined Arms (Infantry +1)", "This unit gains +1 to Melee and Skirmish Defense when defending against an enemy that has been attacked by an allied Archer or Cavalry Unit."));
+                new Trait("Combined Arms (Infantry +1)", "This unit gains +1 to all defense DCs when defending against an enemy that has been attacked by an allied Archer or Cavalry Unit."));
         allTraits.put("Loose Formation",
                 new Trait("Loose Formation", "Allied units can make skirmish attacks through this unit, and overlap the back line of this unit's space. Overlapped Units count as one target for the purposes of Skirmish Attacks."));
     }
