@@ -9,7 +9,6 @@ import java.util.List;
 
 @RestController
 public class FactionController {
-    /** Lists the display names of every faction. */
     @GetMapping("/api/factions")
     public List<String> getFactions() {
         return Arrays.stream(Factions.values()).map(Factions::toString).toList();
