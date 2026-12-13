@@ -13,6 +13,7 @@ public class Squad {
     private final int baseCasualties;
     private final String squadName;
     private final String squadType;
+    private final Tier tier;
     private int currentMorale;
     private int currentDiscipline;
     private int currentCasualties;
@@ -24,7 +25,8 @@ public class Squad {
     private HashMap<String, Trait> traits;
     private Factions faction;
 
-    public Squad(String squadName, String squadType, Factions faction, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, HashMap<String, SkirmishWeapon> skirmishAttacks, DiceRoll charge, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits) {
+    public Squad(String squadName, String squadType, Tier tier, Factions faction, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, HashMap<String, SkirmishWeapon> skirmishAttacks, DiceRoll charge, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits) {
+        if (tier == null) throw new IllegalArgumentException("Squad tier must not be null.");
         if (squadName == null || squadName.isBlank()) {
             throw new IllegalArgumentException("Squad name must not be blank.");
         }
@@ -42,6 +44,7 @@ public class Squad {
         this.baseChargeDefence = baseChargeDefence;
         this.squadName = squadName;
         this.squadType = squadType;
+        this.tier = tier;
         this.currentMorale= this.baseMorale;
         this.currentDiscipline = this.baseDiscipline;
         this.currentCasualties = this.baseCasualties;
@@ -57,6 +60,8 @@ public class Squad {
     public String getSquadName() { return squadName; }
 
     public String getSquadType() { return squadType; }
+
+    public Tier getTier() { return tier; }
 
     public Factions getFaction() { return faction; }
 
@@ -237,6 +242,7 @@ public class Squad {
     public String getCurrentStatus(){
         String nameLine = "Status Report for "+squadName+"\n";
         String typeLine = "Squad Type: "+squadType+"\n";
+        String tierLine = "Tier: " + tier + "\n";
         String factionLine = "Faction: " + faction + "\n";
         String casualtyLine = "Casualty: "+currentCasualties +"/"+baseCasualties+"\n";
         String moraleLine = "Morale: "+currentMorale +"/"+baseMorale+"\n";
@@ -264,7 +270,7 @@ public class Squad {
         }
         String chargeAttackLine = "Charge Attack: "+ currentCasualties+ " times "+ chargeAttack.toString()+" + "+(currentMorale+currentDiscipline)+" [" + chargeMinRange + "-" + chargeMaxRange + "ft]\n";
         attackString = attackString + skirmishAttackLine.indent(2)+ meleeAttackLine.indent(2) + chargeAttackLine.indent(2);
-        return nameLine+typeLine+factionLine+casualtyLine+moraleLine+disciplineLine+defenseString+traitString+attackString;
+        return nameLine+typeLine+tierLine+factionLine+casualtyLine+moraleLine+disciplineLine+defenseString+traitString+attackString;
     }
 
     public void exportAsCSV() throws IOException {

@@ -2,6 +2,7 @@ package Scripts;
 
 import Units.Squad;
 import Units.Factions;
+import Units.Tier;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -14,6 +15,7 @@ public class InitializationScriptTest {
     public void userMadeSquadAsksAgainUntilEachAnswerIsValid() {
         Scanner in = new Scanner(String.join("\n",
                 "Ranger 1", "Rangers",  // name, squad type
+                "3",                    // Tier 2
                 "0", String.valueOf(Factions.values().length + 1),
                 String.valueOf(Factions.values().length), // invalid choices, then the last faction
                 "abc", "10",            // morale: not a number
@@ -47,6 +49,7 @@ public class InitializationScriptTest {
         Squad squad = assertDoesNotThrow(() -> InitializationScript.userMadeSquad(in));
 
         assertEquals(10, squad.getBaseMorale());
+        assertEquals(Tier.TIER_2, squad.getTier());
         assertEquals(2, squad.getBaseDiscipline());
         assertEquals(0, squad.getChargeMinRange());
         assertEquals(20, squad.getChargeMaxRange());

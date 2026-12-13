@@ -20,6 +20,7 @@ public class SquadJsonTest {
             {
               "squadName": "Ranger 1",
               "squadType": "Wood Elf Rangers",
+              "tier": "Tier 1",
               "faction": "Wood Elves",
               "morale": 10,
               "discipline": 2,

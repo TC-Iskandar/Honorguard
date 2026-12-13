@@ -1,6 +1,7 @@
 {
   "squadName": "Goblin 1",
   "squadType": "Goblin Mob",
+  "tier": "Tier 1",
   "faction": "Goblin",
   "morale": 8,
   "discipline": 0,

@@ -25,6 +25,7 @@ public class SquadJson {
     private static class SquadData {
         public String squadName;
         public String squadType;
+        public String tier;
         public String faction;
         public Integer morale;
         public Integer discipline;
@@ -74,6 +75,7 @@ public class SquadJson {
         SquadData squad = new SquadData();
         squad.squadName = source.getSquadName();
         squad.squadType = source.getSquadType();
+        squad.tier = source.getTier().toString();
         squad.faction = source.getFaction().toString();
         squad.morale = source.getBaseMorale();
         squad.discipline = source.getBaseDiscipline();
@@ -141,6 +143,7 @@ public class SquadJson {
         String where = "The squad";
         String name = require(squad.squadName, "squadName", where);
         String squadType = require(squad.squadType, "squadType", where);
+        Tier tier = Tier.fromDisplayName(require(squad.tier, "tier", where));
         Factions faction = Factions.fromDisplayName(require(squad.faction, "faction", where));
         int morale = require(squad.morale, "morale", where);
         int discipline = require(squad.discipline, "discipline", where);
@@ -154,7 +157,7 @@ public class SquadJson {
         HashMap<String, Trait> traits = toTraits(require(squad.traits, "traits", where));
         HashMap<String, SkirmishWeapon> skirmishWeapons = toSkirmishWeapons(require(squad.skirmishWeapons, "skirmishWeapons", where));
         HashMap<String, MeleeWeapon> meleeWeapons = toMeleeWeapons(require(squad.meleeWeapons, "meleeWeapons", where));
-        return new Squad(name, squadType, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefense,
+        return new Squad(name, squadType, tier, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefense,
                 skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, traits);
     }
 
