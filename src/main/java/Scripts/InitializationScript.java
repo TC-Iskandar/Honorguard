@@ -21,6 +21,7 @@ public class InitializationScript {
         System.out.println("Please enter a squad type: ");
         String squadType = in.nextLine();
         System.out.println("");
+        Tier tier = readChoice(in, "Choose a tier:", Tier.values());
         Factions faction = readChoice(in, "Choose a faction:", Factions.values());
         int morale = readInt(in, "Please enter a morale value: ");
         int discipline = readInt(in, "Please enter a discipline value: ");
@@ -39,7 +40,7 @@ public class InitializationScript {
         HashMap<String, SkirmishWeapon> skirmishWeapons = getCustomSkirmishWeapons(in);
         System.out.println("Adding Melee Attacks: ");
         HashMap<String, MeleeWeapon> meleeWeapons = getCustomMeleeWeapons(in);
-        return new Squad(name, squadType, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits);
+        return new Squad(name, squadType, tier, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits);
     }
 
     /**

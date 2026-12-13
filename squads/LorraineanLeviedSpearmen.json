@@ -1,0 +1,49 @@
+{
+  "squadName": "Militia 1",
+  "squadType": "Lorrainean Levied Spearmen",
+  "tier": "Tier 0",
+  "faction": "Val DeLaure",
+  "morale": 10,
+  "discipline": 2,
+  "casualties": 8,
+  "skirmishDefense": 4,
+  "meleeDefense": 4,
+  "chargeDefense": 2,
+  "chargeAttack": 2,
+  "chargeMinRange": 0,
+  "chargeMaxRange": 20,
+  "traits": [
+    "Combined Arms (Infantry +1)",
+    "Raise Spears (+2)",
+    "Shields Up (+2)"
+  ],
+  "skirmishWeapons": [
+    {
+      "name": "Spears",
+      "modes": [
+        { "name": "Spears", "numberOfDice": 4, "dieSize": 6, "modifier": 0, "minRange": 0, "maxRange": 20 },
+        { "name": "Throw!!", "numberOfDice": 6, "dieSize": 6, "modifier": 1, "minRange": 0, "maxRange": 30, "uses": 1 }
+      ]
+    },
+    {
+      "name": "Sidearms",
+      "modes": [
+        { "name": "Sidearms", "numberOfDice": 4, "dieSize": 4, "modifier": 0, "minRange": 0, "maxRange": 20 }
+      ]
+    }
+  ],
+  "meleeWeapons": [
+    {
+      "name": "Spears",
+      "modes": [
+        { "name": "Spears", "numberOfDice": 4, "dieSize": 6, "modifier": 0, "minRange": 0, "maxRange": 10 }
+      ]
+    },
+    {
+      "name": "Sidearms",
+      "modes": [
+        { "name": "Sidearms", "numberOfDice": 4, "dieSize": 4, "modifier": 0, "minRange": 0, "maxRange": 5 }
+      ]
+    }
+  ]
+}

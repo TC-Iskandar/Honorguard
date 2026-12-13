@@ -20,6 +20,7 @@ public class SquadJsonTest {
             {
               "squadName": "Ranger 1",
               "squadType": "Wood Elf Rangers",
+              "tier": "Tier 1",
               "faction": "Wood Elves",
               "morale": 10,
               "discipline": 2,
@@ -168,14 +169,14 @@ public class SquadJsonTest {
         String message = importError(rangersWith("\"morale\"", "\"moral\""));
 
         assertTrue(message.contains("\"moral\""), message);
-        assertTrue(message.contains("Line 5"), message);
+        assertTrue(message.contains("Line 6"), message);
     }
 
     @Test
     public void rejectsBrokenJsonAndSaysWhichLine() {
         String message = importError(rangersWith("\"discipline\": 2,", "\"discipline\": 2"));
 
-        assertTrue(message.contains("Line 7"), message);
+        assertTrue(message.contains("Line 8"), message);
     }
 
     @Test
