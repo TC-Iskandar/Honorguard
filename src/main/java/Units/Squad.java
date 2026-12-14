@@ -202,7 +202,7 @@ public class Squad {
                     throw new IllegalStateException("Skirmish Attack Mode " + attackName + " for Skirmish Weapon " + weapon.getName() + " has been expended.");
                 }
                 DiceRoll skirmishAttack = attack.getRoll();
-                int overflow = skirmishAttack.roll(difficultyClass, currentDiscipline);
+                int overflow = skirmishAttack.roll(difficultyClass, 0);
                 attack.useAttack();
                 int damage = 0;
                 if (overflow >= 0){
@@ -226,7 +226,7 @@ public class Squad {
             if (weapon.getModes().containsKey(attackName)){
                 MeleeAttack attack = weapon.getModes().get(attackName);
                 DiceRoll meleeAttack = attack.getRoll();
-                int overflow = meleeAttack.roll(difficultyClass, currentDiscipline);
+                int overflow = meleeAttack.roll(difficultyClass, 0);
                 int damage = 0;
                 if (overflow >= 0){
                     damage = overflow/5+1;
