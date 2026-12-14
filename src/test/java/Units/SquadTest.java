@@ -151,7 +151,7 @@ public class SquadTest {
     })
     public void skirmishAttackDealsOneDamageWhenOverflowIsLessThanFive(int difficultyClass, int overflow) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(difficultyClass, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(difficultyClass, 0)).thenReturn(overflow);
 
         HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
         weaponModes.put("Throw", new SkirmishAttack("Throw", mockDiceRoll, true, -1, 0, 25));
@@ -177,7 +177,7 @@ public class SquadTest {
     })
     public void skirmishAttackCanReturnDifferentResultsForSameDcAcrossMultipleRolls(int difficultyClass, int firstOverflow, int secondOverflow, int firstDamageExpected, int secondDamageExpected) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(difficultyClass, 2)).thenReturn(firstOverflow, secondOverflow);
+        when(mockDiceRoll.roll(difficultyClass, 0)).thenReturn(firstOverflow, secondOverflow);
 
         HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
         weaponModes.put("Throw", new SkirmishAttack("Throw", mockDiceRoll, true, -1, 0, 25));
@@ -214,7 +214,7 @@ public class SquadTest {
     })
     public void skirmishAttackFailsWithNegativeOverflow(int difficultyClass, int overflow) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(difficultyClass, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(difficultyClass, 0)).thenReturn(overflow);
 
         HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
         weaponModes.put("Throw", new SkirmishAttack("Throw", mockDiceRoll, true, -1, 0, 25));
@@ -232,7 +232,7 @@ public class SquadTest {
     @Test
     public void meleeAttackUsesWeaponAndAttackMode() {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(12, 2)).thenReturn(5);
+        when(mockDiceRoll.roll(12, 0)).thenReturn(5);
 
         Squad squad = createSquadWithMeleeAttack(mockDiceRoll);
 
@@ -254,7 +254,7 @@ public class SquadTest {
     })
     public void meleeAttackConvertsOverflowToDamage(int overflow, int expectedDamage) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(12, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(12, 0)).thenReturn(overflow);
         Squad squad = createSquadWithMeleeAttack(mockDiceRoll);
 
         assertEquals(expectedDamage, squad.rollMeleeAttack("Spears", "Spears", 12));
@@ -264,7 +264,7 @@ public class SquadTest {
     @CsvSource({"-1", "-10", "-20"})
     public void meleeAttackDealsNoDamageWhenOverflowIsNegative(int overflow) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(12, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(12, 0)).thenReturn(overflow);
         Squad squad = createSquadWithMeleeAttack(mockDiceRoll);
 
         assertEquals(0, squad.rollMeleeAttack("Spears", "Spears", 12));
