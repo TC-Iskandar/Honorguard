@@ -9,7 +9,7 @@ function tierNumber(tier: string | undefined) {
 function FactionView({ faction }: { faction: string }) {
   const [units, setUnits] = useState<Unit[] | null>(null)
   const [failed, setFailed] = useState(false)
-  const [expandedUnit, setExpandedUnit] = useState<string | null>(null)
+  const [expandedUnits, setExpandedUnits] = useState<Set<string>>(() => new Set())
 
   useEffect(() => {
     fetch(`/api/factions/${encodeURIComponent(faction)}/units`)
@@ -33,7 +33,7 @@ function FactionView({ faction }: { faction: string }) {
           <tbody>{[...units].sort((a, b) => tierNumber(a.tier) - tierNumber(b.tier) || unitTypeName(a).localeCompare(unitTypeName(b))).map((unit) => {
             const unitType = unitTypeName(unit)
             const unitKey = `${unitType}-${unit.squadName ?? ''}`
-            const isExpanded = expandedUnit === unitKey
+            const isExpanded = expandedUnits.has(unitKey)
             const detailsId = `unit-details-${encodeURIComponent(unitKey).replaceAll('%', '-')}`
             return (
               <Fragment key={unitKey}>
@@ -45,7 +45,12 @@ function FactionView({ faction }: { faction: string }) {
                       aria-expanded={isExpanded}
                       aria-controls={detailsId}
                       aria-label={`${isExpanded ? 'Hide' : 'Show'} ${unitType} details`}
-                      onClick={() => setExpandedUnit(isExpanded ? null : unitKey)}
+                      onClick={() => setExpandedUnits((current) => {
+                        const next = new Set(current)
+                        if (next.has(unitKey)) next.delete(unitKey)
+                        else next.add(unitKey)
+                        return next
+                      })}
                     >
                       {isExpanded ? '−' : '+'}
                     </button>

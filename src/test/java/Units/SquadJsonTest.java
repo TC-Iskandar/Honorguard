@@ -148,7 +148,7 @@ public class SquadJsonTest {
         for (String expected : List.of(
                 "Status Report for Goblin 1",
                 "Squad Type: Goblin Mob",
-                "Faction: Goblin",
+                "Faction: Goblins",
                 "Casualty: 14/14",
                 "Morale: 8/8",
                 "Discipline: 0/0",
