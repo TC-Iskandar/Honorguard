@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 type AttackMode = {
   name: string
   numberOfDice?: number
@@ -133,6 +135,26 @@ function Stat({ label, value }: { label: string; value: string | number }) {
   )
 }
 
+function TraitDescription({ trait }: { trait: string | { name: string; description?: string } }) {
+  const name = typeof trait === 'string' ? trait : trait.name
+  const initialDescription = typeof trait === 'string' ? undefined : trait.description
+  const [description, setDescription] = useState(initialDescription)
+
+  useEffect(() => {
+    if (description) return
+    let cancelled = false
+    fetch(`/api/traits/${encodeURIComponent(name)}`)
+      .then((response) => response.ok ? response.text() : '')
+      .then((value) => {
+        if (!cancelled && value) setDescription(value)
+      })
+      .catch(() => undefined)
+    return () => { cancelled = true }
+  }, [description, name])
+
+  return <li><strong>{name}</strong>{description ? `: ${description}` : ''}</li>
+}
+
 function AttackTable({ title, weapons, summaryAttacks }: { title: string; weapons: Weapon[]; summaryAttacks?: SummaryAttack[] }) {
   const rows: AttackTableRow[] = summaryAttacks
     ? summaryAttacks.map((attack, index) => ({
@@ -231,8 +253,7 @@ function UnitDetails({ unit }: { unit: Unit }) {
         {(unit.traits ?? []).length === 0 ? <p>No traits.</p> : (
           <ul>{(unit.traits ?? []).map((trait) => {
             const name = typeof trait === 'string' ? trait : trait.name
-            const description = typeof trait === 'string' ? null : trait.description
-            return <li key={name}><strong>{name}</strong>{description ? `: ${description}` : ''}</li>
+            return <TraitDescription key={name} trait={trait} />
           })}</ul>
         )}
       </section>

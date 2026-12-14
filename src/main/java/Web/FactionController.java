@@ -2,6 +2,8 @@ package Web;
 
 import Units.Factions;
 import Units.Tier;
+import Units.Trait;
+import Units.Traits;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,11 +24,19 @@ import java.util.List;
 @RestController
 public class FactionController {
     private final ObjectMapper mapper = new ObjectMapper();
+    private final Traits traits = Traits.getInstance();
     private volatile HashMap<Factions, HashMap<Tier, List<JsonNode>>> factionUnitsByTier;
 
     @GetMapping("/api/factions")
     public List<String> getFactions() {
         return Arrays.stream(Factions.values()).map(Factions::toString).toList();
+    }
+
+    @GetMapping(value = "/api/traits/{traitName}", produces = MediaType.TEXT_PLAIN_VALUE)
+    public ResponseEntity<String> getTraitDescription(@PathVariable String traitName) {
+        Trait trait = traits.getTrait(traitName);
+        if (trait == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok().contentType(MediaType.TEXT_PLAIN).body(trait.getTraitDescription());
     }
 
     @GetMapping(value = "/api/factions/{faction}/units", produces = MediaType.APPLICATION_JSON_VALUE)
