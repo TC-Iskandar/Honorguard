@@ -1,12 +1,14 @@
 package Web;
 
 import Units.Factions;
-import Units.Squad;
-import Units.SquadJson;
 import Units.Tier;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -19,25 +21,26 @@ import java.util.List;
 
 @RestController
 public class FactionController {
-    private volatile HashMap<Factions, HashMap<Tier, List<UnitSummary>>> factionUnitsByTier;
-
-    public record UnitSummary(String name, String tier) {}
+    private final ObjectMapper mapper = new ObjectMapper();
+    private volatile HashMap<Factions, HashMap<Tier, List<JsonNode>>> factionUnitsByTier;
 
     @GetMapping("/api/factions")
     public List<String> getFactions() {
         return Arrays.stream(Factions.values()).map(Factions::toString).toList();
     }
 
-    @GetMapping("/api/factions/{faction}/units")
-    public List<UnitSummary> getFactionUnits(@PathVariable String faction) throws IOException {
+    @GetMapping(value = "/api/factions/{faction}/units", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> getFactionUnits(@PathVariable String faction) throws IOException {
         Factions selected = Factions.fromDisplayName(faction);
         loadFactionUnitsIfNeeded();
-        HashMap<Tier, List<UnitSummary>> unitsByTier = factionUnitsByTier.get(selected);
-        List<UnitSummary> units = Arrays.stream(Tier.values())
+        HashMap<Tier, List<JsonNode>> unitsByTier = factionUnitsByTier.get(selected);
+        List<JsonNode> units = Arrays.stream(Tier.values())
                 .flatMap(tier -> unitsByTier.get(tier).stream()
-                        .sorted(Comparator.comparing(UnitSummary::name)))
+                        .sorted(Comparator.comparing(unit -> unit.path("squadType").asText())))
                 .toList();
-        return units;
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(mapper.writeValueAsString(units));
     }
 
     private void loadFactionUnitsIfNeeded() throws IOException {
@@ -45,9 +48,9 @@ public class FactionController {
         synchronized (this) {
             if (factionUnitsByTier != null) return;
 
-            HashMap<Factions, HashMap<Tier, List<UnitSummary>>> loaded = new HashMap<>();
+            HashMap<Factions, HashMap<Tier, List<JsonNode>>> loaded = new HashMap<>();
             for (Factions faction : Factions.values()) {
-                HashMap<Tier, List<UnitSummary>> unitsByTier = new HashMap<>();
+                HashMap<Tier, List<JsonNode>> unitsByTier = new HashMap<>();
                 for (Tier tier : Tier.values()) unitsByTier.put(tier, new ArrayList<>());
                 loaded.put(faction, unitsByTier);
             }
@@ -56,14 +59,15 @@ public class FactionController {
             if (Files.isDirectory(squadDirectory)) {
                 try (var files = Files.list(squadDirectory)) {
                     for (Path file : files.filter(path -> path.toString().endsWith(".json")).toList()) {
-                        Squad squad = SquadJson.load(file);
-                        loaded.get(squad.getFaction()).get(squad.getTier()).add(
-                                new UnitSummary(squad.getSquadType(), squad.getTier().toString())
-                        );
+                        JsonNode squad = mapper.readTree(file.toFile());
+                        Factions squadFaction = Factions.fromDisplayName(squad.path("faction").asText());
+                        Tier squadTier = Tier.fromDisplayName(squad.path("tier").asText());
+                        loaded.get(squadFaction).get(squadTier).add(squad);
                     }
                 }
             }
             factionUnitsByTier = loaded;
         }
     }
+
 }

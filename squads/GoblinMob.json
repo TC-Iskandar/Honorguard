@@ -9,7 +9,7 @@
   "skirmishDefense": 1,
   "meleeDefense": 3,
   "chargeDefense": 0,
-  "chargeAttack": 1,
+  "chargeAttackBonus": 1,
   "chargeMinRange": 0,
   "chargeMaxRange": 30,
   "traits": ["Loose Formation"],

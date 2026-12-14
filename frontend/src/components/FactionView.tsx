@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
+import UnitDetails, { normalizeUnits, type Unit, unitTypeName } from './UnitDetails.tsx'
 
-type Unit = { name: string; tier: string }
-
-function tierNumber(tier: string) {
-  return Number(tier.replace(/^Tier\s*/i, ''))
+function tierNumber(tier: string | undefined) {
+  const value = Number((tier ?? '').replace(/^Tier\s*/i, ''))
+  return Number.isNaN(value) ? Number.MAX_SAFE_INTEGER : value
 }
 
 function FactionView({ faction }: { faction: string }) {
   const [units, setUnits] = useState<Unit[] | null>(null)
   const [failed, setFailed] = useState(false)
+  const [expandedUnit, setExpandedUnit] = useState<string | null>(null)
 
   useEffect(() => {
     fetch(`/api/factions/${encodeURIComponent(faction)}/units`)
@@ -16,7 +17,7 @@ function FactionView({ faction }: { faction: string }) {
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         return response.json()
       })
-      .then(setUnits)
+      .then((data: unknown) => setUnits(normalizeUnits(data)))
       .catch(() => setFailed(true))
   }, [faction])
 
@@ -28,10 +29,40 @@ function FactionView({ faction }: { faction: string }) {
       {!failed && !units && <p>Loading units…</p>}
       {units && (units.length > 0 ? (
         <table>
-          <thead><tr><th scope="col">Unit name</th><th scope="col">Tier</th></tr></thead>
-          <tbody>{[...units].sort((a, b) => tierNumber(a.tier) - tierNumber(b.tier) || a.name.localeCompare(b.name)).map((unit) => (
-            <tr key={unit.name}><td>{unit.name}</td><td>{unit.tier}</td></tr>
-          ))}</tbody>
+          <thead><tr><th scope="col" aria-label="Expand unit details"></th><th scope="col">Unit Type</th><th scope="col">Tier</th></tr></thead>
+          <tbody>{[...units].sort((a, b) => tierNumber(a.tier) - tierNumber(b.tier) || unitTypeName(a).localeCompare(unitTypeName(b))).map((unit) => {
+            const unitType = unitTypeName(unit)
+            const unitKey = `${unitType}-${unit.squadName ?? ''}`
+            const isExpanded = expandedUnit === unitKey
+            const detailsId = `unit-details-${encodeURIComponent(unitKey).replaceAll('%', '-')}`
+            return (
+              <Fragment key={unitKey}>
+                <tr>
+                  <td>
+                    <button
+                      className="unit-details-toggle"
+                      type="button"
+                      aria-expanded={isExpanded}
+                      aria-controls={detailsId}
+                      aria-label={`${isExpanded ? 'Hide' : 'Show'} ${unitType} details`}
+                      onClick={() => setExpandedUnit(isExpanded ? null : unitKey)}
+                    >
+                      {isExpanded ? '−' : '+'}
+                    </button>
+                  </td>
+                  <td>{unitType}</td>
+                  <td>{unit.tier ?? '—'}</td>
+                </tr>
+                {isExpanded && (
+                  <tr key={`${unitKey}-details`}>
+                    <td className="unit-details-cell" colSpan={3} id={detailsId}>
+                      <UnitDetails unit={unit} />
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
+            )
+          })}</tbody>
         </table>
       ) : <p>No units found for this faction.</p>)}
     </main>

@@ -9,7 +9,7 @@
   "skirmishDefense": 4,
   "meleeDefense": 4,
   "chargeDefense": 2,
-  "chargeAttack": 2,
+  "chargeAttackBonus": 2,
   "chargeMinRange": 0,
   "chargeMaxRange": 20,
   "traits": [

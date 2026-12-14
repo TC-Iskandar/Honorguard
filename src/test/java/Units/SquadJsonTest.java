@@ -28,7 +28,7 @@ public class SquadJsonTest {
               "skirmishDefense": 4,
               "meleeDefense": 5,
               "chargeDefense": 3,
-              "chargeAttack": 1,
+              "chargeAttackBonus": 1,
               "chargeMinRange": 0,
               "chargeMaxRange": 25,
               "traits": ["Loose Formation"],
@@ -95,7 +95,7 @@ public class SquadJsonTest {
                 "Throw: 2d4 + 0 [0-25 ft] 2/2",
                 "Name: Sword",
                 "Slash: 1d6 + 2 [0-5 ft]",
-                "Charge Attack: 6 times 1d20 + 1 + 12 [0-25ft]")) {
+                "Charge Attack: 6 times 1d20 + 13 [0-25ft]")) {
             assertTrue(lines.contains(expected), "missing \"" + expected + "\" in:\n" + squad.getCurrentStatus());
         }
     }
@@ -136,7 +136,7 @@ public class SquadJsonTest {
         assertTrue(lines.contains("Sidearms: 4d4 + 2 [0-25 ft]"), squad.getCurrentStatus());
         assertTrue(lines.contains("Spears: 4d8 + 2 [0-10 ft]"), squad.getCurrentStatus());
         assertTrue(lines.contains("Sidearms: 4d4 + 2 [0-5 ft]"), squad.getCurrentStatus());
-        assertTrue(lines.contains("Charge Attack: 8 times 1d20 + 3 + 15 [0-25ft]"), squad.getCurrentStatus());
+        assertTrue(lines.contains("Charge Attack: 8 times 1d20 + 18 [0-25ft]"), squad.getCurrentStatus());
         assertTrue(lines.contains("Name: Shield Wall"), squad.getCurrentStatus());
     }
 
@@ -159,7 +159,7 @@ public class SquadJsonTest {
                 "Dogslicers: 4d4 + 4 [0-25 ft]",
                 "Slings: 4d4 + 2 [0-50 ft] 15/15",
                 "Dogslicers: 5d6 + 5 [0-5 ft]",
-                "Charge Attack: 14 times 1d20 + 1 + 8 [0-30ft]")) {
+                "Charge Attack: 14 times 1d20 + 9 [0-30ft]")) {
             assertTrue(lines.contains(expected), "missing \"" + expected + "\" in:\n" + squad.getCurrentStatus());
         }
     }
