@@ -141,6 +141,22 @@ public class SquadTest {
         assertThrows(IllegalStateException.class, () -> squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100));
     }
 
+    @Test
+    public void expendedSkirmishModePreventsUsingOtherModesOnSameWeapon() {
+        HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
+        weaponModes.put("Javelin Throw", new SkirmishAttack("Javelin Throw", new DiceRoll(6, 1, 0), false, 1, 0, 30));
+        weaponModes.put("Javelin Stab", new SkirmishAttack("Javelin Stab", new DiceRoll(6, 1, 0), true, -1, 0, 5));
+
+        HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
+        skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
+
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+
+        squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100);
+
+        assertThrows(IllegalStateException.class, () -> squad.rollSkirmishAttack("Javelins", "Javelin Stab", 100));
+    }
+
     @ParameterizedTest(name = "dc={0}, overflow={1}")
     @CsvSource({
             "5, 0",

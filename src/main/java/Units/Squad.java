@@ -196,11 +196,11 @@ public class Squad {
     public int rollSkirmishAttack(String weaponName, String attackName, int difficultyClass) {
         if (skirmishWeapons.containsKey(weaponName)){
             SkirmishWeapon weapon = skirmishWeapons.get(weaponName);
+            if (weapon.isExpended()){
+                throw new IllegalStateException("Skirmish Weapon " + weapon.getName() + " has been expended.");
+            }
             if (weapon.getModes().containsKey(attackName)){
                 SkirmishAttack attack = weapon.getModes().get(attackName);
-                if (attack.isExpended()){
-                    throw new IllegalStateException("Skirmish Attack Mode " + attackName + " for Skirmish Weapon " + weapon.getName() + " has been expended.");
-                }
                 DiceRoll skirmishAttack = attack.getRoll();
                 int overflow = skirmishAttack.roll(difficultyClass, 0);
                 attack.useAttack();
