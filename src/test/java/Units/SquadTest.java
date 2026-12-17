@@ -403,4 +403,20 @@ public class SquadTest {
         assertEquals(failedAttacks, result.failedAttacks);
         assertEquals(expectedCrits, result.numberOfCrits);
     }
+
+    @Test
+    public void naturalTwentyChargeAttackCountsAsCriticalSuccessAgainstHighDc() {
+        Dice mockD20 = mock(Dice.class);
+        when(mockD20.getSize()).thenReturn(20);
+        when(mockD20.roll(1)).thenReturn(20);
+        DiceRoll chargeAttack = new DiceRoll(mockD20, 1, 0);
+        Squad squad = createSquadWithChargeAttack(5, chargeAttack);
+
+        Squad.ChargeResult result = squad.rollChargeAttack(40, 2);
+
+        assertTrue(result.chargeSuccessful);
+        assertEquals(5, result.successfulAttacks);
+        assertEquals(0, result.failedAttacks);
+        assertEquals(5, result.numberOfCrits);
+    }
 }
