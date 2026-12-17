@@ -31,16 +31,15 @@ public class InitializationScript {
         int chargeDefence = readInt(in, "Please enter a base Charge Defence value: ");
         System.out.println("Adding Traits: ");
         HashMap<String, Trait> unitTraits = getCustomTraits(in);
-        int baseChargeAttack = readInt(in, "Please enter a base Charge Attack value: ");
+        int chargeAttackBonus = readInt(in, "Please enter a Charge Attack Bonus: ");
         int chargeMinRange = readInt(in, "Please enter the minimum charge range in feet: ", 0);
         int chargeMaxRange = readInt(in, "Please enter the maximum charge range in feet: ",
                 range -> range >= chargeMinRange, "Maximum charge range must be at least the minimum charge range.");
-        DiceRoll charge = new DiceRoll(20, 1, baseChargeAttack);
         System.out.println("Adding Skirmish Attacks: ");
         HashMap<String, SkirmishWeapon> skirmishWeapons = getCustomSkirmishWeapons(in);
         System.out.println("Adding Melee Attacks: ");
         HashMap<String, MeleeWeapon> meleeWeapons = getCustomMeleeWeapons(in);
-        return new Squad(name, squadType, tier, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits);
+        return new Squad(name, squadType, tier, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, chargeAttackBonus, skirmishWeapons, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits);
     }
 
     /**

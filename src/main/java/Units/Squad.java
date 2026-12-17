@@ -18,14 +18,14 @@ public class Squad {
     private int currentDiscipline;
     private int currentCasualties;
     private HashMap<String, SkirmishWeapon> skirmishWeapons;
-    private DiceRoll chargeAttack;
+    private final int chargeAttackBonus;
     private final int chargeMinRange;
     private final int chargeMaxRange;
     private HashMap<String, MeleeWeapon> meleeWeapons;
     private HashMap<String, Trait> traits;
     private Factions faction;
 
-    public Squad(String squadName, String squadType, Tier tier, Factions faction, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, HashMap<String, SkirmishWeapon> skirmishAttacks, DiceRoll charge, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits) {
+    public Squad(String squadName, String squadType, Tier tier, Factions faction, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, int chargeAttackBonus, HashMap<String, SkirmishWeapon> skirmishAttacks, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits) {
         if (tier == null) throw new IllegalArgumentException("Squad tier must not be null.");
         if (squadName == null || squadName.isBlank()) {
             throw new IllegalArgumentException("Squad name must not be blank.");
@@ -49,7 +49,7 @@ public class Squad {
         this.currentDiscipline = this.baseDiscipline;
         this.currentCasualties = this.baseCasualties;
         this.skirmishWeapons = skirmishAttacks;
-        this.chargeAttack = charge;
+        this.chargeAttackBonus = chargeAttackBonus;
         this.chargeMinRange = chargeMinRange;
         this.chargeMaxRange = chargeMaxRange;
         this.meleeWeapons = meleeWeapons;
@@ -77,7 +77,11 @@ public class Squad {
 
     public HashMap<String, Trait> getTraits() { return traits; }
 
-    public DiceRoll getChargeAttack() { return chargeAttack; }
+    public int getChargeAttackBonus() { return chargeAttackBonus; }
+
+    private DiceRoll createChargeAttackRoll() {
+        return new DiceRoll(20, 1, chargeAttackBonus + currentMorale + currentDiscipline);
+    }
 
     private void validateChargeRange(int minRange, int maxRange) {
         if (minRange < 0 || maxRange < minRange) {
@@ -167,8 +171,9 @@ public class Squad {
         int succeededAttacks = 0;
         int failedAttacks = 0;
         int numberOfCrits = 0;
+        DiceRoll chargeAttack = createChargeAttackRoll();
         for(int i =0; i< currentCasualties; i++) {
-            int chargeDifference = chargeAttack.roll(difficultyClass, currentMorale+currentDiscipline);
+            int chargeDifference = chargeAttack.roll(difficultyClass, 0);
             if(chargeDifference < 0){
                 failedAttacks++;
                 System.out.println("Charge attack "+i+" failed.");
@@ -191,13 +196,13 @@ public class Squad {
     public int rollSkirmishAttack(String weaponName, String attackName, int difficultyClass) {
         if (skirmishWeapons.containsKey(weaponName)){
             SkirmishWeapon weapon = skirmishWeapons.get(weaponName);
+            if (weapon.isExpended()){
+                throw new IllegalStateException("Skirmish Weapon " + weapon.getName() + " has been expended.");
+            }
             if (weapon.getModes().containsKey(attackName)){
                 SkirmishAttack attack = weapon.getModes().get(attackName);
-                if (attack.isExpended()){
-                    throw new IllegalStateException("Skirmish Attack Mode " + attackName + " for Skirmish Weapon " + weapon.getName() + " has been expended.");
-                }
                 DiceRoll skirmishAttack = attack.getRoll();
-                int overflow = skirmishAttack.roll(difficultyClass, currentDiscipline);
+                int overflow = skirmishAttack.roll(difficultyClass, 0);
                 attack.useAttack();
                 int damage = 0;
                 if (overflow >= 0){
@@ -221,7 +226,7 @@ public class Squad {
             if (weapon.getModes().containsKey(attackName)){
                 MeleeAttack attack = weapon.getModes().get(attackName);
                 DiceRoll meleeAttack = attack.getRoll();
-                int overflow = meleeAttack.roll(difficultyClass, currentDiscipline);
+                int overflow = meleeAttack.roll(difficultyClass, 0);
                 int damage = 0;
                 if (overflow >= 0){
                     damage = overflow/5+1;
@@ -268,7 +273,7 @@ public class Squad {
             String attackLine = meleeWeapons.get(meleeWeaponName).toString()+"\n";
             meleeAttackLine += attackLine.indent(2);
         }
-        String chargeAttackLine = "Charge Attack: "+ currentCasualties+ " times "+ chargeAttack.toString()+" + "+(currentMorale+currentDiscipline)+" [" + chargeMinRange + "-" + chargeMaxRange + "ft]\n";
+        String chargeAttackLine = "Charge Attack: "+ currentCasualties+ " times "+ createChargeAttackRoll()+" [" + chargeMinRange + "-" + chargeMaxRange + "ft]\n";
         attackString = attackString + skirmishAttackLine.indent(2)+ meleeAttackLine.indent(2) + chargeAttackLine.indent(2);
         return nameLine+typeLine+tierLine+factionLine+casualtyLine+moraleLine+disciplineLine+defenseString+traitString+attackString;
     }

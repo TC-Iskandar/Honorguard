@@ -1,6 +1,7 @@
 package Units;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedConstruction;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -12,6 +13,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockConstruction;
 import static org.mockito.Mockito.when;
 
 public class SquadTest {
@@ -33,8 +35,8 @@ public class SquadTest {
             new ChargeAttackScenario(40, 6, 4)
     };
 
-    private static Squad createSquadWithChargeAttack(int casualties, DiceRoll chargeAttack) {
-        return new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, casualties, 1, 1, 1, createJavelinSkirmishWeapons(), chargeAttack, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+    private static Squad createSquadWithChargeAttack(int casualties, int chargeAttackBonus) {
+        return new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, casualties, 1, 1, 1, chargeAttackBonus, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
     }
 
     private static HashMap<String, SkirmishWeapon> createJavelinSkirmishWeapons() {
@@ -63,7 +65,7 @@ public class SquadTest {
         meleeWeapons.put("Spears", new MeleeWeapon("Spears", meleeAttacks));
 
         return new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
-                createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, meleeWeapons, new HashMap<>());
+                0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>());
     }
 
     private static boolean isChargeSuccessful(int squadCasualties, int successfulAttacks, int enemyCasualties) {
@@ -133,10 +135,26 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, skirmishWeapons, new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100);
         assertThrows(IllegalStateException.class, () -> squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100));
+    }
+
+    @Test
+    public void expendedSkirmishModePreventsUsingOtherModesOnSameWeapon() {
+        HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
+        weaponModes.put("Javelin Throw", new SkirmishAttack("Javelin Throw", new DiceRoll(6, 1, 0), false, 1, 0, 30));
+        weaponModes.put("Javelin Stab", new SkirmishAttack("Javelin Stab", new DiceRoll(6, 1, 0), true, -1, 0, 5));
+
+        HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
+        skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
+
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+
+        squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100);
+
+        assertThrows(IllegalStateException.class, () -> squad.rollSkirmishAttack("Javelins", "Javelin Stab", 100));
     }
 
     @ParameterizedTest(name = "dc={0}, overflow={1}")
@@ -149,7 +167,7 @@ public class SquadTest {
     })
     public void skirmishAttackDealsOneDamageWhenOverflowIsLessThanFive(int difficultyClass, int overflow) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(difficultyClass, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(difficultyClass, 0)).thenReturn(overflow);
 
         HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
         weaponModes.put("Throw", new SkirmishAttack("Throw", mockDiceRoll, true, -1, 0, 25));
@@ -157,7 +175,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, skirmishWeapons, new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         int damage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
 
@@ -175,7 +193,7 @@ public class SquadTest {
     })
     public void skirmishAttackCanReturnDifferentResultsForSameDcAcrossMultipleRolls(int difficultyClass, int firstOverflow, int secondOverflow, int firstDamageExpected, int secondDamageExpected) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(difficultyClass, 2)).thenReturn(firstOverflow, secondOverflow);
+        when(mockDiceRoll.roll(difficultyClass, 0)).thenReturn(firstOverflow, secondOverflow);
 
         HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
         weaponModes.put("Throw", new SkirmishAttack("Throw", mockDiceRoll, true, -1, 0, 25));
@@ -183,7 +201,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, skirmishWeapons, new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         int firstDamage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
         int secondDamage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
@@ -212,7 +230,7 @@ public class SquadTest {
     })
     public void skirmishAttackFailsWithNegativeOverflow(int difficultyClass, int overflow) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(difficultyClass, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(difficultyClass, 0)).thenReturn(overflow);
 
         HashMap<String, SkirmishAttack> weaponModes = new HashMap<>();
         weaponModes.put("Throw", new SkirmishAttack("Throw", mockDiceRoll, true, -1, 0, 25));
@@ -220,7 +238,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, skirmishWeapons, new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         int damage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
 
@@ -230,7 +248,7 @@ public class SquadTest {
     @Test
     public void meleeAttackUsesWeaponAndAttackMode() {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(12, 2)).thenReturn(5);
+        when(mockDiceRoll.roll(12, 0)).thenReturn(5);
 
         Squad squad = createSquadWithMeleeAttack(mockDiceRoll);
 
@@ -252,7 +270,7 @@ public class SquadTest {
     })
     public void meleeAttackConvertsOverflowToDamage(int overflow, int expectedDamage) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(12, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(12, 0)).thenReturn(overflow);
         Squad squad = createSquadWithMeleeAttack(mockDiceRoll);
 
         assertEquals(expectedDamage, squad.rollMeleeAttack("Spears", "Spears", 12));
@@ -262,7 +280,7 @@ public class SquadTest {
     @CsvSource({"-1", "-10", "-20"})
     public void meleeAttackDealsNoDamageWhenOverflowIsNegative(int overflow) {
         DiceRoll mockDiceRoll = mock(DiceRoll.class);
-        when(mockDiceRoll.roll(12, 2)).thenReturn(overflow);
+        when(mockDiceRoll.roll(12, 0)).thenReturn(overflow);
         Squad squad = createSquadWithMeleeAttack(mockDiceRoll);
 
         assertEquals(0, squad.rollMeleeAttack("Spears", "Spears", 12));
@@ -276,7 +294,7 @@ public class SquadTest {
         HashMap<String, MeleeWeapon> meleeWeapons = new HashMap<>();
         meleeWeapons.put("Spears", new MeleeWeapon("Spears", meleeAttacks));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, meleeWeapons, new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>());
 
         assertThrows(IllegalArgumentException.class, () -> squad.rollMeleeAttack("Spears", "Throw!!", 12));
     }
@@ -284,7 +302,7 @@ public class SquadTest {
     @Test
     public void unknownMeleeWeaponNameThrows() {
         Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
-                createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+                0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         assertThrows(IllegalArgumentException.class,
                 () -> squad.rollMeleeAttack("Unknown Weapon", "Spears", 12));
@@ -292,7 +310,7 @@ public class SquadTest {
 
     @Test
     public void squadHasTraitAfterTraitIsAdded() {
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
         Trait trait = new Trait("Raise Spears (+2)", "Increase Charge Defense by 2 until beginning of next round.");
 
         squad.addTrait("Raise Spears (+2)", trait);
@@ -302,7 +320,7 @@ public class SquadTest {
 
     @Test
     public void squadDoesNotHaveTraitBeforeTraitIsAdded() {
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         assertFalse(squad.hasTrait("Shield Wall"));
     }
@@ -312,7 +330,7 @@ public class SquadTest {
         HashMap<String, Trait> traits = new HashMap<>();
         traits.put("Shield Wall", new Trait("Shield Wall", "This unit may use Shields Up Multiple times in a round."));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), traits);
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), traits);
 
         assertTrue(squad.hasTrait("Shield Wall"));
     }
@@ -322,7 +340,7 @@ public class SquadTest {
         HashMap<String, Trait> traits = new HashMap<>();
         traits.put("Shield Wall", new Trait("Shield Wall", "This unit may use Shields Up Multiple times in a round."));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), traits);
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), traits);
 
         String status = squad.getCurrentStatus();
 
@@ -335,13 +353,13 @@ public class SquadTest {
     @Test
     public void constructorThrowsWhenSkirmishWeaponsAreEmpty() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, new HashMap<>(), new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, new HashMap<>(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
     }
 
     @Test
     public void constructorThrowsWhenMeleeWeaponsAreEmpty() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, new HashMap<>(), new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, new HashMap<>(), new HashMap<>()));
     }
 
     @Test
@@ -350,7 +368,7 @@ public class SquadTest {
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", new HashMap<>()));
 
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, skirmishWeapons, new DiceRoll(20, 1, 0), 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
     }
 
     @Test
@@ -359,48 +377,50 @@ public class SquadTest {
         meleeWeapons.put("Spears", new MeleeWeapon("Spears", new HashMap<>()));
 
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 0, 30, meleeWeapons, new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>()));
     }
 
     @Test
     public void constructorRejectsInvalidChargeRange() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
-                        createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), -1, 30, createSpearsMeleeWeapons(), new HashMap<>()));
+                        0, createJavelinSkirmishWeapons(), -1, 30, createSpearsMeleeWeapons(), new HashMap<>()));
         assertThrows(IllegalArgumentException.class,
                 () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
-                        createJavelinSkirmishWeapons(), new DiceRoll(20, 1, 0), 31, 30, createSpearsMeleeWeapons(), new HashMap<>()));
+                        0, createJavelinSkirmishWeapons(), 31, 30, createSpearsMeleeWeapons(), new HashMap<>()));
     }
 
     @ParameterizedTest(name = "failedCharge squadCasualties={0}, dc={1}, enemyCasualties={2}, successfulAttacks={3}, failedAttacks={4}, crits={6}")
     @MethodSource("failedChargeAttackCases")
     public void failedChargeAttackTracksCrits(int casualties, int difficultyClass, int enemyCasualties, int successfulAttacks, int failedAttacks, Integer[] overflows, int expectedCrits) {
-        DiceRoll mockChargeAttack = mock(DiceRoll.class);
-        when(mockChargeAttack.roll(difficultyClass, 7)).thenReturn(overflows[0], Arrays.copyOfRange(overflows, 1, overflows.length));
+        Squad squad = createSquadWithChargeAttack(casualties, 0);
+        try (MockedConstruction<DiceRoll> mockedRolls = mockConstruction(DiceRoll.class,
+                (mock, context) -> when(mock.roll(difficultyClass, 0))
+                        .thenReturn(overflows[0], Arrays.copyOfRange(overflows, 1, overflows.length)))) {
+            Squad.ChargeResult result = squad.rollChargeAttack(difficultyClass, enemyCasualties);
 
-        Squad squad = createSquadWithChargeAttack(casualties, mockChargeAttack);
-
-        Squad.ChargeResult result = squad.rollChargeAttack(difficultyClass, enemyCasualties);
-
-        assertFalse(result.chargeSuccessful);
-        assertEquals(successfulAttacks, result.successfulAttacks);
-        assertEquals(failedAttacks, result.failedAttacks);
-        assertEquals(expectedCrits, result.numberOfCrits);
+            assertEquals(1, mockedRolls.constructed().size());
+            assertFalse(result.chargeSuccessful);
+            assertEquals(successfulAttacks, result.successfulAttacks);
+            assertEquals(failedAttacks, result.failedAttacks);
+            assertEquals(expectedCrits, result.numberOfCrits);
+        }
     }
 
     @ParameterizedTest(name = "successfulCharge squadCasualties={0}, dc={1}, enemyCasualties={2}, successfulAttacks={3}, failedAttacks={4}, crits={6}")
     @MethodSource("successfulChargeAttackCases")
     public void successfulChargeAttackTracksCrits(int casualties, int difficultyClass, int enemyCasualties, int successfulAttacks, int failedAttacks, Integer[] overflows, int expectedCrits) {
-        DiceRoll mockChargeAttack = mock(DiceRoll.class);
-        when(mockChargeAttack.roll(difficultyClass, 7)).thenReturn(overflows[0], Arrays.copyOfRange(overflows, 1, overflows.length));
+        Squad squad = createSquadWithChargeAttack(casualties, 0);
+        try (MockedConstruction<DiceRoll> mockedRolls = mockConstruction(DiceRoll.class,
+                (mock, context) -> when(mock.roll(difficultyClass, 0))
+                        .thenReturn(overflows[0], Arrays.copyOfRange(overflows, 1, overflows.length)))) {
+            Squad.ChargeResult result = squad.rollChargeAttack(difficultyClass, enemyCasualties);
 
-        Squad squad = createSquadWithChargeAttack(casualties, mockChargeAttack);
-
-        Squad.ChargeResult result = squad.rollChargeAttack(difficultyClass, enemyCasualties);
-
-        assertTrue(result.chargeSuccessful);
-        assertEquals(successfulAttacks, result.successfulAttacks);
-        assertEquals(failedAttacks, result.failedAttacks);
-        assertEquals(expectedCrits, result.numberOfCrits);
+            assertEquals(1, mockedRolls.constructed().size());
+            assertTrue(result.chargeSuccessful);
+            assertEquals(successfulAttacks, result.successfulAttacks);
+            assertEquals(failedAttacks, result.failedAttacks);
+            assertEquals(expectedCrits, result.numberOfCrits);
+        }
     }
 }
