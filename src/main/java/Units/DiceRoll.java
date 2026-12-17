@@ -6,10 +6,14 @@ public class DiceRoll {
     private int baseModifier;
 
     public DiceRoll (int dieSize, int numberOfDice, int baseModifier){
+        this(new Dice(dieSize), numberOfDice, baseModifier);
+    }
+
+    DiceRoll(Dice dice, int numberOfDice, int baseModifier) {
         if (numberOfDice < 1) {
             throw new IllegalArgumentException("Number of dice must be at least 1");
         }
-        this.dice = new Dice(dieSize);
+        this.dice = dice;
         this.numberOfDice =numberOfDice;
         this.baseModifier = baseModifier;
     }
@@ -24,6 +28,9 @@ public class DiceRoll {
         int sum = roll + totalModifier;
         System.out.println("Dice + Modifier of " +totalModifier+ " = "+ sum);
         overflow= sum - difficultyClass;
+        if (dice.getSize() == 20 && numberOfDice == 1 && roll == 20 && overflow < 10) {
+            overflow = 10;
+        }
         return overflow;
     }
 
