@@ -27,6 +27,8 @@ public class SquadJson {
         public String squadType;
         public String tier;
         public String faction;
+        public String subFaction;
+        public List<String> availableTo;
         public Integer morale;
         public Integer discipline;
         public Integer casualties;
@@ -77,6 +79,8 @@ public class SquadJson {
         squad.squadType = source.getSquadType();
         squad.tier = source.getTier().toString();
         squad.faction = source.getFaction().toString();
+        squad.subFaction = source.getSubFaction();
+        squad.availableTo = source.getAvailableTo();
         squad.morale = source.getBaseMorale();
         squad.discipline = source.getBaseDiscipline();
         squad.casualties = source.getBaseCasualties();
@@ -145,6 +149,13 @@ public class SquadJson {
         String squadType = require(squad.squadType, "squadType", where);
         Tier tier = Tier.fromDisplayName(require(squad.tier, "tier", where));
         Factions faction = Factions.fromDisplayName(require(squad.faction, "faction", where));
+        String subFaction = squad.subFaction == null
+                ? null
+                : SubFactions.fromDisplayName(faction, squad.subFaction).toString();
+        List<String> availableTo = squad.availableTo == null ? List.of() : squad.availableTo.stream()
+                .map(roster -> FactionRoster.fromDisplayName(roster).toString())
+                .distinct()
+                .toList();
         int morale = require(squad.morale, "morale", where);
         int discipline = require(squad.discipline, "discipline", where);
         int casualties = require(squad.casualties, "casualties", where);
@@ -157,7 +168,7 @@ public class SquadJson {
         HashMap<String, Trait> traits = toTraits(require(squad.traits, "traits", where));
         HashMap<String, SkirmishWeapon> skirmishWeapons = toSkirmishWeapons(require(squad.skirmishWeapons, "skirmishWeapons", where));
         HashMap<String, MeleeWeapon> meleeWeapons = toMeleeWeapons(require(squad.meleeWeapons, "meleeWeapons", where));
-        return new Squad(name, squadType, tier, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefense,
+        return new Squad(name, squadType, tier, faction, subFaction, availableTo, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefense,
                 skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, traits);
     }
 

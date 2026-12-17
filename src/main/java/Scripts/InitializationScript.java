@@ -3,7 +3,10 @@ package Scripts;
 import Units.*;
 
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.function.IntPredicate;
@@ -23,6 +26,18 @@ public class InitializationScript {
         System.out.println("");
         Tier tier = readChoice(in, "Choose a tier:", Tier.values());
         Factions faction = readChoice(in, "Choose a faction:", Factions.values());
+        String subFaction = null;
+        java.util.List<SubFactions> subFactions = SubFactions.forFaction(faction);
+        if (!subFactions.isEmpty()) {
+            System.out.println("Choose a subfaction (or 0 for none):");
+            for (int i = 0; i < subFactions.size(); i++) {
+                System.out.println(" " + (i + 1) + ". " + subFactions.get(i));
+            }
+            int choice = readInt(in, "Subfaction:", number -> number >= 0 && number <= subFactions.size(),
+                    "Please choose 0 or a listed subfaction number.");
+            if (choice > 0) subFaction = subFactions.get(choice - 1).toString();
+        }
+        List<String> availableTo = getAdditionalRosters(in, faction, subFaction);
         int morale = readInt(in, "Please enter a morale value: ");
         int discipline = readInt(in, "Please enter a discipline value: ");
         int casualties = readInt(in, "Please enter a casualty value: ");
@@ -40,7 +55,33 @@ public class InitializationScript {
         HashMap<String, SkirmishWeapon> skirmishWeapons = getCustomSkirmishWeapons(in);
         System.out.println("Adding Melee Attacks: ");
         HashMap<String, MeleeWeapon> meleeWeapons = getCustomMeleeWeapons(in);
-        return new Squad(name, squadType, tier, faction, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits);
+        return new Squad(name, squadType, tier, faction, subFaction, availableTo, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefence, skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, unitTraits);
+    }
+
+    private static List<String> getAdditionalRosters(Scanner in, Factions ownerFaction, String ownerSubFaction) {
+        List<FactionRoster> choices = new ArrayList<>();
+        for (Factions faction : Factions.values()) {
+            choices.add(new FactionRoster(faction, null));
+            for (SubFactions subFaction : SubFactions.forFaction(faction)) {
+                choices.add(new FactionRoster(faction, subFaction));
+            }
+        }
+        String owner = new FactionRoster(ownerFaction, ownerSubFaction == null
+                ? null : SubFactions.fromDisplayName(ownerFaction, ownerSubFaction)).toString();
+        choices.removeIf(roster -> roster.toString().equals(owner));
+
+        System.out.println("Choose additional rosters this unit is available to (0 when finished):");
+        for (int i = 0; i < choices.size(); i++) {
+            System.out.println(" " + (i + 1) + ". " + choices.get(i));
+        }
+        LinkedHashSet<String> selected = new LinkedHashSet<>();
+        while (true) {
+            int choice = readInt(in, "Available to:", number -> number >= 0 && number <= choices.size(),
+                    "Please choose 0 or a listed roster number.");
+            if (choice == 0) break;
+            selected.add(choices.get(choice - 1).toString());
+        }
+        return List.copyOf(selected);
     }
 
     /**

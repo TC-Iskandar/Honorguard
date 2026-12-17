@@ -3,6 +3,8 @@
   "squadType": "Lorrainean Garrison Spearmen",
   "tier": "Tier 1",
   "faction": "Val DeLaure",
+  "subFaction": null,
+  "availableTo": ["Val DeLaure"],
   "morale": 12,
   "discipline": 3,
   "casualties": 8,

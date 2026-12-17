@@ -6,24 +6,27 @@ function tierNumber(tier: string) {
   return Number(tier.replace(/^Tier\s*/i, ''))
 }
 
-function FactionView({ faction }: { faction: string }) {
+function FactionView({ faction, subFaction }: { faction: string; subFaction?: string }) {
   const [units, setUnits] = useState<Unit[] | null>(null)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    fetch(`/api/factions/${encodeURIComponent(faction)}/units`)
+    const rosterPath = subFaction
+      ? `/subfactions/${encodeURIComponent(subFaction)}/units`
+      : '/units'
+    fetch(`/api/factions/${encodeURIComponent(faction)}${rosterPath}`)
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         return response.json()
       })
       .then(setUnits)
       .catch(() => setFailed(true))
-  }, [faction])
+  }, [faction, subFaction])
 
   return (
     <main>
       <a className="back-link" href="/">← All factions</a>
-      <h1>{faction}</h1>
+      <h1>{faction}{subFaction ? ` — ${subFaction}` : ''}</h1>
       {failed && <p role="alert">Could not load units for this faction.</p>}
       {!failed && !units && <p>Loading units…</p>}
       {units && (units.length > 0 ? (

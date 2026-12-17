@@ -3,6 +3,8 @@
   "squadType": "Goblin Mob",
   "tier": "Tier 1",
   "faction": "Goblin",
+  "subFaction": null,
+  "availableTo": ["Goblin"],
   "morale": 8,
   "discipline": 0,
   "casualties": 14,
