@@ -96,6 +96,7 @@ th {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   gap: 1rem;
+  text-align: center;
 }
 
 .unit-stat-grid {
@@ -109,6 +110,7 @@ th {
   padding: 0.65rem 0.75rem;
   border: 1px solid #6b728080;
   border-radius: 0.4rem;
+  text-align: center;
 }
 
 .unit-stat dt {
