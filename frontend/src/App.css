@@ -104,3 +104,96 @@ th {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+.unit-details-toggle {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #6b7280;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.unit-details-toggle:hover,
+.unit-details-toggle:focus-visible {
+  background: #ffffff18;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.unit-details-cell {
+  padding: 1.25rem !important;
+  background: #ffffff0a;
+}
+
+.unit-details h3,
+.unit-details h4 {
+  margin: 0 0 0.75rem;
+}
+
+.unit-stat-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+  text-align: center;
+}
+
+.unit-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.unit-stat {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #6b728080;
+  border-radius: 0.4rem;
+  text-align: center;
+}
+
+.unit-stat dt {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.unit-stat dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+
+.unit-attack-section,
+.unit-traits {
+  margin-top: 1.25rem;
+}
+
+.unit-attack-table-wrap {
+  overflow-x: auto;
+}
+
+.unit-attack-table {
+  min-width: 36rem;
+}
+
+.unit-attack-table th,
+.unit-attack-table td {
+  padding: 0.55rem 0.7rem;
+}
+
+.unit-weapon-row td {
+  font-weight: 600;
+}
+
+.unit-traits ul {
+  display: block;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.unit-traits li + li {
+  margin-top: 0.4rem;
+}

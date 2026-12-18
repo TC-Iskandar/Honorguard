@@ -35,7 +35,7 @@ public class SquadJson {
         public Integer skirmishDefense;
         public Integer meleeDefense;
         public Integer chargeDefense;
-        public Integer chargeAttack;
+        public Integer chargeAttackBonus;
         public Integer chargeMinRange;
         public Integer chargeMaxRange;
         public List<String> traits;
@@ -87,7 +87,7 @@ public class SquadJson {
         squad.skirmishDefense = source.getBaseSkirmishDefense();
         squad.meleeDefense = source.getBaseMeleeDefense();
         squad.chargeDefense = source.getBaseChargeDefense();
-        squad.chargeAttack = source.getChargeAttack().getBaseModifier();
+        squad.chargeAttackBonus = source.getChargeAttackBonus();
         squad.chargeMinRange = source.getChargeMinRange();
         squad.chargeMaxRange = source.getChargeMaxRange();
         squad.traits = source.getTraits().keySet().stream().sorted().toList();
@@ -162,14 +162,14 @@ public class SquadJson {
         int skirmishDefense = require(squad.skirmishDefense, "skirmishDefense", where);
         int meleeDefense = require(squad.meleeDefense, "meleeDefense", where);
         int chargeDefense = require(squad.chargeDefense, "chargeDefense", where);
-        DiceRoll charge = new DiceRoll(20, 1, require(squad.chargeAttack, "chargeAttack", where));
+        int chargeAttackBonus = require(squad.chargeAttackBonus, "chargeAttackBonus", where);
         int chargeMinRange = require(squad.chargeMinRange, "chargeMinRange", where);
         int chargeMaxRange = require(squad.chargeMaxRange, "chargeMaxRange", where);
         HashMap<String, Trait> traits = toTraits(require(squad.traits, "traits", where));
         HashMap<String, SkirmishWeapon> skirmishWeapons = toSkirmishWeapons(require(squad.skirmishWeapons, "skirmishWeapons", where));
         HashMap<String, MeleeWeapon> meleeWeapons = toMeleeWeapons(require(squad.meleeWeapons, "meleeWeapons", where));
         return new Squad(name, squadType, tier, faction, subFaction, availableTo, morale, discipline, casualties, skirmishDefense, meleeDefense, chargeDefense,
-                skirmishWeapons, charge, chargeMinRange, chargeMaxRange, meleeWeapons, traits);
+                chargeAttackBonus, skirmishWeapons, chargeMinRange, chargeMaxRange, meleeWeapons, traits);
     }
 
     /**

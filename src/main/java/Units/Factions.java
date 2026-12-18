@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 public enum Factions {
     BEASTMAN("Beastman"),
-    GOBLIN("Goblin"),
+    GOBLIN("Goblins"),
     KAL_EDAR("Kal Edar"),
     KYRIEN_CHURCH("Kyrien Church"),
     ORCS("Orcs"),

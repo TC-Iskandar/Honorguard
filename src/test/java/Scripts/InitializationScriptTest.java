@@ -63,7 +63,7 @@ public class InitializationScriptTest {
         assertTrue(lines.contains("Volley: 2d6 + 3 [0-25 ft] 3/3"), status);
         assertTrue(lines.contains("Aimed: 1d8 + 4 [0-30 ft]"), status);
         assertTrue(lines.contains("Slash: 1d6 + 2 [0-5 ft]"), status);
-        assertTrue(lines.contains("Charge Attack: 6 times 1d20 + 1 + 12 [0-20ft]"), status);
+        assertTrue(lines.contains("Charge Attack: 6 times 1d20 + 13 [0-20ft]"), status);
         assertFalse(in.hasNextLine(), "every scripted answer should have been used");
     }
 }
