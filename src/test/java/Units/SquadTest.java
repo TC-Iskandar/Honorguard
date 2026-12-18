@@ -36,7 +36,7 @@ public class SquadTest {
     };
 
     private static Squad createSquadWithChargeAttack(int casualties, int chargeAttackBonus) {
-        return new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, casualties, 1, 1, 1, chargeAttackBonus, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        return new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, casualties, 1, 1, 1, chargeAttackBonus, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
     }
 
     private static HashMap<String, SkirmishWeapon> createJavelinSkirmishWeapons() {
@@ -64,7 +64,7 @@ public class SquadTest {
         HashMap<String, MeleeWeapon> meleeWeapons = new HashMap<>();
         meleeWeapons.put("Spears", new MeleeWeapon("Spears", meleeAttacks));
 
-        return new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
+        return new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1,
                 0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>());
     }
 
@@ -135,7 +135,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100);
         assertThrows(IllegalStateException.class, () -> squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100));
@@ -150,7 +150,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         squad.rollSkirmishAttack("Javelins", "Javelin Throw", 100);
 
@@ -175,7 +175,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         int damage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
 
@@ -201,7 +201,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         int firstDamage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
         int secondDamage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
@@ -238,7 +238,7 @@ public class SquadTest {
         HashMap<String, SkirmishWeapon> skirmishWeapons = new HashMap<>();
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", weaponModes));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         int damage = squad.rollSkirmishAttack("Javelins", "Throw", difficultyClass);
 
@@ -294,14 +294,14 @@ public class SquadTest {
         HashMap<String, MeleeWeapon> meleeWeapons = new HashMap<>();
         meleeWeapons.put("Spears", new MeleeWeapon("Spears", meleeAttacks));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>());
 
         assertThrows(IllegalArgumentException.class, () -> squad.rollMeleeAttack("Spears", "Throw!!", 12));
     }
 
     @Test
     public void unknownMeleeWeaponNameThrows() {
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1,
                 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         assertThrows(IllegalArgumentException.class,
@@ -310,7 +310,7 @@ public class SquadTest {
 
     @Test
     public void squadHasTraitAfterTraitIsAdded() {
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
         Trait trait = new Trait("Raise Spears (+2)", "Increase Charge Defense by 2 until beginning of next round.");
 
         squad.addTrait("Raise Spears (+2)", trait);
@@ -320,7 +320,7 @@ public class SquadTest {
 
     @Test
     public void squadDoesNotHaveTraitBeforeTraitIsAdded() {
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>());
 
         assertFalse(squad.hasTrait("Shield Wall"));
     }
@@ -330,7 +330,7 @@ public class SquadTest {
         HashMap<String, Trait> traits = new HashMap<>();
         traits.put("Shield Wall", new Trait("Shield Wall", "This unit may use Shields Up Multiple times in a round."));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), traits);
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), traits);
 
         assertTrue(squad.hasTrait("Shield Wall"));
     }
@@ -340,7 +340,7 @@ public class SquadTest {
         HashMap<String, Trait> traits = new HashMap<>();
         traits.put("Shield Wall", new Trait("Shield Wall", "This unit may use Shields Up Multiple times in a round."));
 
-        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), traits);
+        Squad squad = new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, createSpearsMeleeWeapons(), traits);
 
         String status = squad.getCurrentStatus();
 
@@ -353,13 +353,13 @@ public class SquadTest {
     @Test
     public void constructorThrowsWhenSkirmishWeaponsAreEmpty() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, new HashMap<>(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, new HashMap<>(), 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
     }
 
     @Test
     public void constructorThrowsWhenMeleeWeaponsAreEmpty() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, new HashMap<>(), new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, new HashMap<>(), new HashMap<>()));
     }
 
     @Test
@@ -368,7 +368,7 @@ public class SquadTest {
         skirmishWeapons.put("Javelins", new SkirmishWeapon("Javelins", new HashMap<>()));
 
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, skirmishWeapons, 0, 30, createSpearsMeleeWeapons(), new HashMap<>()));
     }
 
     @Test
@@ -377,16 +377,16 @@ public class SquadTest {
         meleeWeapons.put("Spears", new MeleeWeapon("Spears", new HashMap<>()));
 
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>()));
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1, 0, createJavelinSkirmishWeapons(), 0, 30, meleeWeapons, new HashMap<>()));
     }
 
     @Test
     public void constructorRejectsInvalidChargeRange() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1,
                         0, createJavelinSkirmishWeapons(), -1, 30, createSpearsMeleeWeapons(), new HashMap<>()));
         assertThrows(IllegalArgumentException.class,
-                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, 5, 2, 3, 1, 1, 1,
+                () -> new Squad("Test Squad", "Test Type", Tier.TIER_1, Factions.GOBLIN, null, java.util.List.of(Factions.GOBLIN.toString()), 5, 2, 3, 1, 1, 1,
                         0, createJavelinSkirmishWeapons(), 31, 30, createSpearsMeleeWeapons(), new HashMap<>()));
     }
 

@@ -3,6 +3,7 @@ package Units;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 
 public class Squad {
     private final int baseMorale;
@@ -24,8 +25,10 @@ public class Squad {
     private HashMap<String, MeleeWeapon> meleeWeapons;
     private HashMap<String, Trait> traits;
     private Factions faction;
+    private final String subFaction;
+    private final List<String> availableTo;
 
-    public Squad(String squadName, String squadType, Tier tier, Factions faction, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, int chargeAttackBonus, HashMap<String, SkirmishWeapon> skirmishAttacks, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits) {
+    public Squad(String squadName, String squadType, Tier tier, Factions faction, String subFaction, List<String> availableTo, int baseMorale, int baseDiscipline, int baseCasualties, int baseSkirmishDefense, int baseMeleeDefense, int baseChargeDefence, int chargeAttackBonus, HashMap<String, SkirmishWeapon> skirmishAttacks, int chargeMinRange, int chargeMaxRange, HashMap<String, MeleeWeapon> meleeWeapons, HashMap<String, Trait> traits) {
         if (tier == null) throw new IllegalArgumentException("Squad tier must not be null.");
         if (squadName == null || squadName.isBlank()) {
             throw new IllegalArgumentException("Squad name must not be blank.");
@@ -55,6 +58,8 @@ public class Squad {
         this.meleeWeapons = meleeWeapons;
         this.traits = traits;
         this.faction= faction;
+        this.subFaction = subFaction;
+        this.availableTo = List.copyOf(availableTo);
     }
 
     public String getSquadName() { return squadName; }
@@ -64,6 +69,10 @@ public class Squad {
     public Tier getTier() { return tier; }
 
     public Factions getFaction() { return faction; }
+
+    public String getSubFaction() { return subFaction; }
+
+    public List<String> getAvailableTo() { return availableTo; }
 
     public int getBaseCasualties() { return baseCasualties; }
 

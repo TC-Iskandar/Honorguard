@@ -37,6 +37,49 @@ ul {
   outline-offset: 2px;
 }
 
+.faction-row {
+  position: relative;
+}
+
+.faction-row .faction-button {
+  padding-right: 4rem;
+}
+
+.expand-button {
+  position: absolute;
+  top: 50%;
+  right: 0.45rem;
+  transform: translateY(-50%);
+  min-width: 3rem;
+  min-height: 2.5rem;
+  border: 1px solid #6b7280;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.subfaction-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0 1rem;
+}
+
+.subfaction-list button {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #6b728080;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .back-link {
   display: inline-block;
   color: inherit;

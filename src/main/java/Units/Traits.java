@@ -28,6 +28,12 @@ public class Traits {
                 new Trait("Combined Arms (Infantry +1)", "This unit gains +1 to all defense DCs when defending against an enemy that has been attacked by an allied Archer or Cavalry Unit."));
         allTraits.put("Loose Formation",
                 new Trait("Loose Formation", "Allied units can make skirmish attacks through this unit, and overlap the back line of this unit's space. Overlapped Units count as one target for the purposes of Skirmish Attacks."));
+        allTraits.put("The Summon's Heed!",
+                new Trait("The Summon's Heed!", "When this unit succeeds at a Skirmish Attack, it can make a Discipline Check against the opponent's Discipline DC and make a free move action on a success."));
+        allTraits.put("Raise Pikes",
+                new Trait("Raise Pikes", "Increase Charge Defense by 4 until beginning of next round."));
+        allTraits.put("Stand Fast (+2)",
+                new Trait("Stand Fast (+2)", "If this unit did not move during its turn, it gains +2 Melee Defense and +2 Charge Defense until the start of its next turn."));
     }
 
     public static Traits getInstance() {

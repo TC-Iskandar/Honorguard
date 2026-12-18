@@ -1,0 +1,54 @@
+{
+  "squadName": "Dwarf 1",
+  "squadType": "Dwarven Pikes",
+  "tier": "Tier 1",
+  "faction": "Val DeLaure",
+  "subFaction": "House Vernoc",
+  "availableTo": ["Val DeLaure/House Vernoc", "Kal Edar/Caltonia"],
+  "morale": 11,
+  "discipline": 6,
+  "casualties": 8,
+  "skirmishDefense": 5,
+  "meleeDefense": 6,
+  "chargeDefense": 5,
+  "chargeAttack": 2,
+  "chargeMinRange": 0,
+  "chargeMaxRange": 25,
+  "traits": [
+    "Chargebreaker",
+    "Raise Pikes",
+    "Shields Up (+2)",
+    "Shield Wall",
+    "Stand Fast (+2)"
+  ],
+  "skirmishWeapons": [
+    {
+      "name": "Pikes",
+      "modes": [
+        { "name": "Pikes (10-25 ft)", "numberOfDice": 3, "dieSize": 8, "modifier": 0, "minRange": 10, "maxRange": 25 },
+        { "name": "Pikes (25-40 ft)", "numberOfDice": 5, "dieSize": 8, "modifier": 0, "minRange": 25, "maxRange": 40 }
+      ]
+    },
+    {
+      "name": "Axes",
+      "modes": [
+        { "name": "Axes", "numberOfDice": 4, "dieSize": 6, "modifier": 0, "minRange": 0, "maxRange": 25 }
+      ]
+    }
+  ],
+  "meleeWeapons": [
+    {
+      "name": "Pikes",
+      "modes": [
+        { "name": "Pikes Reach", "numberOfDice": 5, "dieSize": 8, "modifier": 0, "minRange": 0, "maxRange": 10 },
+        { "name": "Pikes (5ft)", "numberOfDice": 3, "dieSize": 8, "modifier": 0, "minRange": 0, "maxRange": 5 }
+      ]
+    },
+    {
+      "name": "Axes",
+      "modes": [
+        { "name": "Axes", "numberOfDice": 5, "dieSize": 8, "modifier": 0, "minRange": 0, "maxRange": 5 }
+      ]
+    }
+  ]
+}
