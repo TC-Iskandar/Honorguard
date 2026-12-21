@@ -3,6 +3,8 @@
   "squadType": "Lorrainean Levied Spearmen",
   "tier": "Tier 0",
   "faction": "Val DeLaure",
+  "subFaction": null,
+  "availableTo": ["Val DeLaure"],
   "morale": 10,
   "discipline": 2,
   "casualties": 8,

@@ -18,6 +18,7 @@ public class InitializationScriptTest {
                 "3",                    // Tier 2
                 "0", String.valueOf(Factions.values().length + 1),
                 String.valueOf(Factions.values().length), // invalid choices, then the last faction
+                "0",                    // no additional rosters
                 "abc", "10",            // morale: not a number
                 " 2 ",                  // discipline: surrounding spaces are ignored
                 "", "6",                // casualties: empty line
