@@ -35,9 +35,18 @@ function MainPage() {
           {factions.map((faction) => (
             <li key={faction}>
               <div className="faction-row">
-                <button className="faction-button" onClick={() => { window.location.href = `/factions/${encodeURIComponent(faction)}` }}>
-                  {faction}
-                </button>
+                <button
+                    className="faction-button"
+                    onClick={() => {
+                      if (faction === 'Kal Edar' || faction === 'Val DeLaure') {
+                        setExpandedFactions((current) => new Set(current).add(faction))
+                      } else {
+                        window.location.href = `/factions/${encodeURIComponent(faction)}`
+                      }
+                    }}
+                  >
+                    {faction}
+                  </button>
                 {(subFactionsByFaction[faction]?.length ?? 0) > 0 && <button
                   className="expand-button"
                   aria-label={`${expandedFactions.has(faction) ? 'Hide' : 'Show'} ${faction} subfactions`}

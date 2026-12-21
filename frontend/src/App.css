@@ -52,7 +52,7 @@ ul {
   transform: translateY(-50%);
   min-width: 3rem;
   min-height: 2.5rem;
-  border: 1px solid #6b7280;
+  border: none;
   border-radius: 0.6rem;
   background: transparent;
   color: inherit;
